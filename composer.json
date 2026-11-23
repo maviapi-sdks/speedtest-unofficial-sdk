@@ -1,0 +1,24 @@
+{
+  "name": "maviapi-sdks/speedtest-unofficial-sdk",
+  "description": "Unofficial Speedtest API client",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "speedtest",
+    "speedtest-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/speedtest",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "php/"
+    ]
+  }
+}
