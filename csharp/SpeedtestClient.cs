@@ -49,6 +49,9 @@ public class SpeedtestClient
     //   limit (integer): Page size
     //   offset (integer): Items to skip
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> CitiesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/cities", parameters, cancellationToken);
 
@@ -60,6 +63,9 @@ public class SpeedtestClient
     //   limit (integer): Page size
     //   offset (integer): Items to skip
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> CountriesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/countries", parameters, cancellationToken);
 
@@ -69,7 +75,8 @@ public class SpeedtestClient
     // Parameters:
     //   slug (string, required): Country slug from /countries or /rankings
     //   refresh (boolean): Bypass and repopulate the cache
-    public Task<JsonElement> CountriesSlugAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
+    //   undefined (string)
+    public Task<JsonElement> CountriesBySlugAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/countries/{slug}", parameters, cancellationToken, "slug");
 
     // Country overview in one call: resolve a country by name or ISO code, then return its
@@ -85,6 +92,9 @@ public class SpeedtestClient
     //   limit (integer): Page size
     //   offset (integer): Items to skip
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> ExploreAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore", parameters, cancellationToken, "q");
 
@@ -105,6 +115,9 @@ public class SpeedtestClient
     //   limit (integer): Page size
     //   offset (integer): Items to skip
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> ExploreV2Async(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore-v2", parameters, cancellationToken, "q");
 
@@ -113,6 +126,7 @@ public class SpeedtestClient
     //
     // Parameters:
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
     public Task<JsonElement> GlobalAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/global", parameters, cancellationToken);
 
@@ -128,6 +142,9 @@ public class SpeedtestClient
     //   limit (integer): Page size
     //   offset (integer): Items to skip
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> RankingsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/rankings", parameters, cancellationToken);
 
@@ -141,7 +158,8 @@ public class SpeedtestClient
     //   id (string, required): Numeric Speedtest result id (the number in a
     //     speedtest.net/result/<id> share link)
     //   refresh (boolean): Bypass and repopulate the cache
-    public Task<JsonElement> ResultsIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
+    //   undefined (string)
+    public Task<JsonElement> ResultsByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/results/{id}", parameters, cancellationToken, "id");
 
     // Search Speedtest test servers by city, country or sponsor (network) name. Returns up
@@ -154,6 +172,9 @@ public class SpeedtestClient
     //   limit (integer): Page size
     //   offset (integer): Items to skip
     //   refresh (boolean): Bypass and repopulate the cache
+    //   undefined (string)
+    //   undefined (string)
+    //   undefined (string)
     public Task<JsonElement> ServersAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/servers", parameters, cancellationToken, "search");
 

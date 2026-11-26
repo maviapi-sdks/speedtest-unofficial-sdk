@@ -48,12 +48,15 @@ class SpeedtestClient
      *   $limit (integer): Page size
      *   $offset (integer): Items to skip
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function cities(?string $type = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null): array
+    public function cities(?string $type = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/cities', ['type' => $type, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh]);
+        return $this->get('/cities', ['type' => $type, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -65,12 +68,15 @@ class SpeedtestClient
      *   $limit (integer): Page size
      *   $offset (integer): Items to skip
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function countries(?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null): array
+    public function countries(?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/countries', ['q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh]);
+        return $this->get('/countries', ['q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -80,12 +86,13 @@ class SpeedtestClient
      * Parameters:
      *   $slug (string, required): Country slug from /countries or /rankings
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function countriesSlug(string $slug, ?bool $refresh = null): array
+    public function countriesBySlug(string $slug, ?bool $refresh = null, ?string $undefined = null): array
     {
-        return $this->get('/countries/{slug}', ['slug' => $slug, 'refresh' => $refresh]);
+        return $this->get('/countries/{slug}', ['slug' => $slug, 'refresh' => $refresh, undefined => $undefined]);
     }
 
     /**
@@ -102,12 +109,15 @@ class SpeedtestClient
      *   $limit (integer): Page size
      *   $offset (integer): Items to skip
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function explore(string $q, ?string $include = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null): array
+    public function explore(string $q, ?string $include = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/explore', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh]);
+        return $this->get('/explore', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -128,12 +138,15 @@ class SpeedtestClient
      *   $limit (integer): Page size
      *   $offset (integer): Items to skip
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function exploreV2(string $q, ?string $include = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null): array
+    public function exploreV2(string $q, ?string $include = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/explore-v2', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh]);
+        return $this->get('/explore-v2', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -142,12 +155,13 @@ class SpeedtestClient
      *
      * Parameters:
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function global(?bool $refresh = null): array
+    public function global(?bool $refresh = null, ?string $undefined = null): array
     {
-        return $this->get('/global', ['refresh' => $refresh]);
+        return $this->get('/global', ['refresh' => $refresh, undefined => $undefined]);
     }
 
     /**
@@ -164,12 +178,15 @@ class SpeedtestClient
      *   $limit (integer): Page size
      *   $offset (integer): Items to skip
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function rankings(?string $type = null, ?string $metric = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null): array
+    public function rankings(?string $type = null, ?string $metric = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/rankings', ['type' => $type, 'metric' => $metric, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh]);
+        return $this->get('/rankings', ['type' => $type, 'metric' => $metric, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
@@ -183,12 +200,13 @@ class SpeedtestClient
      *   $id (string, required): Numeric Speedtest result id (the number in a
      *     speedtest.net/result/<id> share link)
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function resultsId(string $id, ?bool $refresh = null): array
+    public function resultsById(string $id, ?bool $refresh = null, ?string $undefined = null): array
     {
-        return $this->get('/results/{id}', ['id' => $id, 'refresh' => $refresh]);
+        return $this->get('/results/{id}', ['id' => $id, 'refresh' => $refresh, undefined => $undefined]);
     }
 
     /**
@@ -202,12 +220,15 @@ class SpeedtestClient
      *   $limit (integer): Page size
      *   $offset (integer): Items to skip
      *   $refresh (boolean): Bypass and repopulate the cache
+     *   $undefined (string)
+     *   $undefined (string)
+     *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function servers(string $search, ?int $limit = null, ?int $offset = null, ?bool $refresh = null): array
+    public function servers(string $search, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/servers', ['search' => $search, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh]);
+        return $this->get('/servers', ['search' => $search, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**

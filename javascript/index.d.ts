@@ -37,6 +37,9 @@ export interface CitiesParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export interface CountriesParams {
@@ -56,9 +59,12 @@ export interface CountriesParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
-export interface CountriesSlugParams {
+export interface CountriesBySlugParams {
   /**
    * Country slug from /countries or /rankings
    */
@@ -67,6 +73,7 @@ export interface CountriesSlugParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
 }
 
 export interface ExploreParams {
@@ -91,6 +98,9 @@ export interface ExploreParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export interface ExploreV2Params {
@@ -117,6 +127,9 @@ export interface ExploreV2Params {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export interface GlobalParams {
@@ -124,6 +137,7 @@ export interface GlobalParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
 }
 
 export interface RankingsParams {
@@ -151,9 +165,12 @@ export interface RankingsParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
-export interface ResultsIdParams {
+export interface ResultsByIdParams {
   /**
    * Numeric Speedtest result id (the number in a speedtest.net/result/<id> share link)
    */
@@ -162,6 +179,7 @@ export interface ResultsIdParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
 }
 
 export interface ServersParams {
@@ -181,6 +199,9 @@ export interface ServersParams {
    * Bypass and repopulate the cache
    */
   "refresh"?: boolean;
+  undefined?: string;
+  undefined?: string;
+  undefined?: string;
 }
 
 export declare class SpeedtestClient {
@@ -196,6 +217,9 @@ export declare class SpeedtestClient {
    *   limit (integer): Page size
    *   offset (integer): Items to skip
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   cities(params?: CitiesParams): Promise<Record<string, any>>;
   /**
@@ -207,6 +231,9 @@ export declare class SpeedtestClient {
    *   limit (integer): Page size
    *   offset (integer): Items to skip
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   countries(params?: CountriesParams): Promise<Record<string, any>>;
   /**
@@ -216,8 +243,9 @@ export declare class SpeedtestClient {
    * Parameters:
    *   slug (string, required): Country slug from /countries or /rankings
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
    */
-  countriesSlug(params: CountriesSlugParams): Promise<Record<string, any>>;
+  countriesBySlug(params: CountriesBySlugParams): Promise<Record<string, any>>;
   /**
    * Country overview in one call: resolve a country by name or ISO code, then return its
    * fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test
@@ -232,6 +260,9 @@ export declare class SpeedtestClient {
    *   limit (integer): Page size
    *   offset (integer): Items to skip
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   explore(params: ExploreParams): Promise<Record<string, any>>;
   /**
@@ -252,6 +283,9 @@ export declare class SpeedtestClient {
    *   limit (integer): Page size
    *   offset (integer): Items to skip
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   exploreV2(params: ExploreV2Params): Promise<Record<string, any>>;
   /**
@@ -260,6 +294,7 @@ export declare class SpeedtestClient {
    *
    * Parameters:
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
    */
   global(params?: GlobalParams): Promise<Record<string, any>>;
   /**
@@ -275,6 +310,9 @@ export declare class SpeedtestClient {
    *   limit (integer): Page size
    *   offset (integer): Items to skip
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   rankings(params?: RankingsParams): Promise<Record<string, any>>;
   /**
@@ -288,8 +326,9 @@ export declare class SpeedtestClient {
    *   id (string, required): Numeric Speedtest result id (the number in a
    *     speedtest.net/result/<id> share link)
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
    */
-  resultsId(params: ResultsIdParams): Promise<Record<string, any>>;
+  resultsById(params: ResultsByIdParams): Promise<Record<string, any>>;
   /**
    * Search Speedtest test servers by city, country or sponsor (network) name. Returns up
    * to 100 servers with id, sponsor, location, host and coordinates.
@@ -301,6 +340,9 @@ export declare class SpeedtestClient {
    *   limit (integer): Page size
    *   offset (integer): Items to skip
    *   refresh (boolean): Bypass and repopulate the cache
+   *   undefined (string)
+   *   undefined (string)
+   *   undefined (string)
    */
   servers(params: ServersParams): Promise<Record<string, any>>;
 }

@@ -75,6 +75,9 @@ func New(apiKey string) *Client {
 //   - limit (integer): Page size
 //   - offset (integer): Items to skip
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/cities", params)
 }
@@ -88,18 +91,22 @@ func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, er
 //   - limit (integer): Page size
 //   - offset (integer): Items to skip
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) Countries(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/countries", params)
 }
 
-// CountriesSlug: One country's Speedtest Global Index report: current fixed and mobile median/mean
+// CountriesBySlug: One country's Speedtest Global Index report: current fixed and mobile median/mean
 // speeds, rank and rank change, plus 13 months of monthly history.
 //
 // Parameters:
 //
 //   - slug (string, required): Country slug from /countries or /rankings
 //   - refresh (boolean): Bypass and repopulate the cache
-func (c *Client) CountriesSlug(ctx context.Context, params Params) (json.RawMessage, error) {
+//   - undefined (string)
+func (c *Client) CountriesBySlug(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/countries/{slug}", params, "slug")
 }
 
@@ -117,6 +124,9 @@ func (c *Client) CountriesSlug(ctx context.Context, params Params) (json.RawMess
 //   - limit (integer): Page size
 //   - offset (integer): Items to skip
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/explore", params, "q")
 }
@@ -139,6 +149,9 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //   - limit (integer): Page size
 //   - offset (integer): Items to skip
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) ExploreV2(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/explore-v2", params, "q")
 }
@@ -149,6 +162,7 @@ func (c *Client) ExploreV2(ctx context.Context, params Params) (json.RawMessage,
 // Parameters:
 //
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
 func (c *Client) Global(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/global", params)
 }
@@ -166,11 +180,14 @@ func (c *Client) Global(ctx context.Context, params Params) (json.RawMessage, er
 //   - limit (integer): Page size
 //   - offset (integer): Items to skip
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) Rankings(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/rankings", params)
 }
 
-// ResultsId: One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
+// ResultsById: One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
 // download and upload in Mbps, ping and loaded latencies, ISP, test server, connection
 // type and test time. Unknown ids return found:false.
 //
@@ -181,7 +198,8 @@ func (c *Client) Rankings(ctx context.Context, params Params) (json.RawMessage, 
 //   - id (string, required): Numeric Speedtest result id (the number in a
 //     speedtest.net/result/<id> share link)
 //   - refresh (boolean): Bypass and repopulate the cache
-func (c *Client) ResultsId(ctx context.Context, params Params) (json.RawMessage, error) {
+//   - undefined (string)
+func (c *Client) ResultsById(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/results/{id}", params, "id")
 }
 
@@ -196,6 +214,9 @@ func (c *Client) ResultsId(ctx context.Context, params Params) (json.RawMessage,
 //   - limit (integer): Page size
 //   - offset (integer): Items to skip
 //   - refresh (boolean): Bypass and repopulate the cache
+//   - undefined (string)
+//   - undefined (string)
+//   - undefined (string)
 func (c *Client) Servers(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/servers", params, "search")
 }

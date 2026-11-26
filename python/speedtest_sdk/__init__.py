@@ -49,7 +49,7 @@ class SpeedtestClient:
         self.base_url = root.rstrip("/") + "/v1/sites/speedtest"
         self.timeout = timeout
 
-    def cities(self, *, type: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def cities(self, *, type: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Speedtest Global Index city ranking (median speeds) for fixed broadband or mobile.
         Filter with q by city or country.
@@ -60,10 +60,13 @@ class SpeedtestClient:
           limit (integer): Page size
           offset (integer): Items to skip
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/cities", {"type": type, "q": q, "limit": limit, "offset": offset, "refresh": refresh})
+        return self._get("/cities", {"type": type, "q": q, "limit": limit, "offset": offset, "refresh": refresh, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def countries(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def countries(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Every country in the Speedtest Global Index with its fixed and mobile median and
         mean speeds and ranks. Use slug with /countries/{slug}.
@@ -73,10 +76,13 @@ class SpeedtestClient:
           limit (integer): Page size
           offset (integer): Items to skip
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/countries", {"q": q, "limit": limit, "offset": offset, "refresh": refresh})
+        return self._get("/countries", {"q": q, "limit": limit, "offset": offset, "refresh": refresh, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def countries_slug(self, *, slug: str, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def countries_by_slug(self, *, slug: str, refresh: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         One country's Speedtest Global Index report: current fixed and mobile median/mean
         speeds, rank and rank change, plus 13 months of monthly history.
@@ -84,10 +90,11 @@ class SpeedtestClient:
         Parameters:
           slug (string, required): Country slug from /countries or /rankings
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
         """
-        return self._get("/countries/{slug}", {"slug": slug, "refresh": refresh})
+        return self._get("/countries/{slug}", {"slug": slug, "refresh": refresh, undefined: undefined})
 
-    def explore(self, *, q: str, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def explore(self, *, q: str, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Country overview in one call: resolve a country by name or ISO code, then return its
         fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test
@@ -102,10 +109,13 @@ class SpeedtestClient:
           limit (integer): Page size
           offset (integer): Items to skip
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/explore", {"q": q, "include": include, "limit": limit, "offset": offset, "refresh": refresh})
+        return self._get("/explore", {"q": q, "include": include, "limit": limit, "offset": offset, "refresh": refresh, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def explore_v2(self, *, q: str, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def explore_v2(self, *, q: str, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Country overview in one call with exact country matching: q is matched exactly
         against ISO-2 and ISO-3 codes, country names and common aliases (UK, USA, UAE,
@@ -124,20 +134,24 @@ class SpeedtestClient:
           limit (integer): Page size
           offset (integer): Items to skip
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/explore-v2", {"q": q, "include": include, "limit": limit, "offset": offset, "refresh": refresh})
+        return self._get("/explore-v2", {"q": q, "include": include, "limit": limit, "offset": offset, "refresh": refresh, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def global_(self, *, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def global_(self, *, refresh: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Worldwide median and mean fixed-broadband and mobile speeds for the latest month,
         with 13 months of history.
 
         Parameters:
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
         """
-        return self._get("/global", {"refresh": refresh})
+        return self._get("/global", {"refresh": refresh, undefined: undefined})
 
-    def rankings(self, *, type: Optional[str] = None, metric: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def rankings(self, *, type: Optional[str] = None, metric: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Speedtest Global Index country ranking for fixed broadband or mobile internet, by
         median or mean speed (download, upload, latency, jitter, rank and month-over-month
@@ -151,10 +165,13 @@ class SpeedtestClient:
           limit (integer): Page size
           offset (integer): Items to skip
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/rankings", {"type": type, "metric": metric, "q": q, "limit": limit, "offset": offset, "refresh": refresh})
+        return self._get("/rankings", {"type": type, "metric": metric, "q": q, "limit": limit, "offset": offset, "refresh": refresh, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def results_id(self, *, id: str, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def results_by_id(self, *, id: str, refresh: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
         download and upload in Mbps, ping and loaded latencies, ISP, test server, connection
@@ -166,10 +183,11 @@ class SpeedtestClient:
           id (string, required): Numeric Speedtest result id (the number in a
             speedtest.net/result/<id> share link)
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
         """
-        return self._get("/results/{id}", {"id": id, "refresh": refresh})
+        return self._get("/results/{id}", {"id": id, "refresh": refresh, undefined: undefined})
 
-    def servers(self, *, search: str, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None) -> Dict[str, Any]:
+    def servers(self, *, search: str, limit: Optional[int] = None, offset: Optional[int] = None, refresh: Optional[bool] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Search Speedtest test servers by city, country or sponsor (network) name. Returns up
         to 100 servers with id, sponsor, location, host and coordinates.
@@ -181,8 +199,11 @@ class SpeedtestClient:
           limit (integer): Page size
           offset (integer): Items to skip
           refresh (boolean): Bypass and repopulate the cache
+          undefined (string)
+          undefined (string)
+          undefined (string)
         """
-        return self._get("/servers", {"search": search, "limit": limit, "offset": offset, "refresh": refresh})
+        return self._get("/servers", {"search": search, "limit": limit, "offset": offset, "refresh": refresh, undefined: undefined, undefined: undefined, undefined: undefined})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

@@ -42,6 +42,9 @@ module SpeedtestSdk
     #   limit (integer): Page size
     #   offset (integer): Items to skip
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def cities(**params)
       get("/cities", params, %w[])
     end
@@ -54,6 +57,9 @@ module SpeedtestSdk
     #   limit (integer): Page size
     #   offset (integer): Items to skip
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def countries(**params)
       get("/countries", params, %w[])
     end
@@ -64,7 +70,8 @@ module SpeedtestSdk
     # Parameters:
     #   slug (string, required): Country slug from /countries or /rankings
     #   refresh (boolean): Bypass and repopulate the cache
-    def countries_slug(**params)
+    #   undefined (string)
+    def countries_by_slug(**params)
       get("/countries/{slug}", params, %w[slug])
     end
 
@@ -81,6 +88,9 @@ module SpeedtestSdk
     #   limit (integer): Page size
     #   offset (integer): Items to skip
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def explore(**params)
       get("/explore", params, %w[q])
     end
@@ -102,6 +112,9 @@ module SpeedtestSdk
     #   limit (integer): Page size
     #   offset (integer): Items to skip
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def explore_v2(**params)
       get("/explore-v2", params, %w[q])
     end
@@ -111,6 +124,7 @@ module SpeedtestSdk
     #
     # Parameters:
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
     def global(**params)
       get("/global", params, %w[])
     end
@@ -127,6 +141,9 @@ module SpeedtestSdk
     #   limit (integer): Page size
     #   offset (integer): Items to skip
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def rankings(**params)
       get("/rankings", params, %w[])
     end
@@ -141,7 +158,8 @@ module SpeedtestSdk
     #   id (string, required): Numeric Speedtest result id (the number in a
     #     speedtest.net/result/<id> share link)
     #   refresh (boolean): Bypass and repopulate the cache
-    def results_id(**params)
+    #   undefined (string)
+    def results_by_id(**params)
       get("/results/{id}", params, %w[id])
     end
 
@@ -155,6 +173,9 @@ module SpeedtestSdk
     #   limit (integer): Page size
     #   offset (integer): Items to skip
     #   refresh (boolean): Bypass and repopulate the cache
+    #   undefined (string)
+    #   undefined (string)
+    #   undefined (string)
     def servers(**params)
       get("/servers", params, %w[search])
     end

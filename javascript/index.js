@@ -48,7 +48,7 @@ export class SpeedtestClient {
    * One country's Speedtest Global Index report: current fixed and mobile median/mean
    * speeds, rank and rank change, plus 13 months of monthly history.
    */
-  countriesSlug(params) {
+  countriesBySlug(params) {
     return this.request("/countries/{slug}", params, ["slug"]);
   }
 
@@ -100,7 +100,7 @@ export class SpeedtestClient {
    *
    * Each successful request uses 10 credits.
    */
-  resultsId(params) {
+  resultsById(params) {
     return this.request("/results/{id}", params, ["id"]);
   }
 

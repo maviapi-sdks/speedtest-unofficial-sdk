@@ -178,12 +178,13 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 | 401 | `missing_api_key` | No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`). |
 | 402 | `credit_limit_reached` | The plan's credits for this period are used up. |
 | 403 | `account_banned` | The account that owns the key is suspended. |
-| 429 | `rate_limited` | Too many requests for this key. Wait the number of seconds in `Retry-After`. |
+| 410 | `cursor_expired` | The stored copy of the list this cursor walks is gone. Start the list again without cursor. |
+| 429 | `rate_limited` | Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`. |
 | 502 | `scrape_failed` | The source site could not be read this time. Retrying later usually works. |
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-11-17. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-11-26. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /cities`
 
@@ -198,6 +199,9 @@ Parameters:
 - `limit` (integer, optional): Page size. Example: `10`.
 - `offset` (integer, optional): Items to skip. Example: `0`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -232,8 +236,11 @@ Parameters:
     "limit": 50,
     "offset": 0,
     "count": 50,
-    "has_more": true
-  }
+    "has_more": true,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -251,6 +258,9 @@ Parameters:
 - `limit` (integer, optional): Page size. Example: `10`.
 - `offset` (integer, optional): Items to skip. Example: `0`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -302,8 +312,11 @@ Parameters:
     "limit": 50,
     "offset": 0,
     "count": 1,
-    "has_more": false
-  }
+    "has_more": false,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -313,12 +326,13 @@ Parameters:
 
 One country's Speedtest Global Index report: current fixed and mobile median/mean speeds, rank and rank change, plus 13 months of monthly history.
 
-Methods: `countries_slug` (Python, Ruby) · `countriesSlug` (JavaScript/TypeScript, PHP, Java) · `CountriesSlug` (Go) · `CountriesSlugAsync` (C#)
+Methods: `countries_by_slug` (Python, Ruby) · `countriesBySlug` (JavaScript/TypeScript, PHP, Java) · `CountriesBySlug` (Go) · `CountriesBySlugAsync` (C#)
 
 Parameters:
 
 - `slug` (string, required, in the path): Country slug from /countries or /rankings. Example: `germany`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -415,7 +429,9 @@ Parameters:
     }
   },
   "cached": false,
-  "source": "https://www.speedtest.net/global-index/germany"
+  "source": "https://www.speedtest.net/global-index/germany",
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -436,6 +452,9 @@ Parameters:
 - `limit` (integer, optional): Page size. Example: `10`.
 - `offset` (integer, optional): Items to skip. Example: `0`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -618,8 +637,11 @@ Parameters:
     "limit": 50,
     "offset": 0,
     "count": 50,
-    "has_more": true
-  }
+    "has_more": true,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -640,6 +662,9 @@ Parameters:
 - `limit` (integer, optional): Page size. Example: `10`.
 - `offset` (integer, optional): Items to skip. Example: `0`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -831,8 +856,11 @@ Parameters:
     "limit": 50,
     "offset": 0,
     "count": 50,
-    "has_more": true
-  }
+    "has_more": true,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -847,6 +875,7 @@ Methods: `global_` (Python) · `global` (JavaScript/TypeScript, PHP, Ruby, Java)
 Parameters:
 
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -933,7 +962,9 @@ Parameters:
     }
   },
   "cached": false,
-  "source": "https://www.speedtest.net/global-index?view=global"
+  "source": "https://www.speedtest.net/global-index?view=global",
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -953,6 +984,9 @@ Parameters:
 - `limit` (integer, optional): Page size. Example: `10`.
 - `offset` (integer, optional): Items to skip. Example: `0`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -986,8 +1020,11 @@ Parameters:
     "limit": 50,
     "offset": 0,
     "count": 50,
-    "has_more": true
-  }
+    "has_more": true,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -999,12 +1036,13 @@ One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
 
 Each successful request uses 10 credits.
 
-Methods: `results_id` (Python, Ruby) · `resultsId` (JavaScript/TypeScript, PHP, Java) · `ResultsId` (Go) · `ResultsIdAsync` (C#)
+Methods: `results_by_id` (Python, Ruby) · `resultsById` (JavaScript/TypeScript, PHP, Java) · `ResultsById` (Go) · `ResultsByIdAsync` (C#)
 
 Parameters:
 
 - `id` (string, required, in the path): Numeric Speedtest result id (the number in a speedtest.net/result/<id> share link). Example: `17000000000`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -1041,7 +1079,9 @@ Parameters:
     ]
   },
   "cached": false,
-  "source": "speedtest:result-api"
+  "source": "speedtest:result-api",
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -1061,6 +1101,9 @@ Parameters:
 - `limit` (integer, optional): Page size. Example: `10`.
 - `offset` (integer, optional): Items to skip. Example: `0`.
 - `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `undefined` (string, optional)
+- `undefined` (string, optional)
+- `undefined` (string, optional)
 
 <details>
 <summary>Example response</summary>
@@ -1092,8 +1135,11 @@ Parameters:
     "limit": 50,
     "offset": 0,
     "count": 25,
-    "has_more": false
-  }
+    "has_more": false,
+    "next_cursor": null
+  },
+  "fetched_at": null,
+  "age": null
 }
 ```
 
@@ -1106,7 +1152,7 @@ Parameters:
 - [maviapi MCP server](https://maviapi.com/docs#mcp): the same API as tools for Claude, Cursor and other AI agents.
 - [All maviapi APIs](https://maviapi.com/apis?utm_source=github&utm_medium=readme&utm_campaign=sdk-speedtest). Need a website that is not there? [Ask for it](https://maviapi.com/?utm_source=github&utm_medium=readme&utm_campaign=sdk-speedtest) and get an API for it.
 
-Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
+Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Search](https://github.com/maviapi-sdks/google-search-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
 
 ## License
 

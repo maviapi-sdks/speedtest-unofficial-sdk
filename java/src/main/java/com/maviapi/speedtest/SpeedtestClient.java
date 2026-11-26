@@ -70,6 +70,9 @@ public class SpeedtestClient {
      *   limit (integer): Page size
      *   offset (integer): Items to skip
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String cities(Map<String, Object> params) {
         return get("/cities", params);
@@ -84,6 +87,9 @@ public class SpeedtestClient {
      *   limit (integer): Page size
      *   offset (integer): Items to skip
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String countries(Map<String, Object> params) {
         return get("/countries", params);
@@ -96,8 +102,9 @@ public class SpeedtestClient {
      * Parameters:
      *   slug (string, required): Country slug from /countries or /rankings
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
      */
-    public String countriesSlug(Map<String, Object> params) {
+    public String countriesBySlug(Map<String, Object> params) {
         return get("/countries/{slug}", params, "slug");
     }
 
@@ -115,6 +122,9 @@ public class SpeedtestClient {
      *   limit (integer): Page size
      *   offset (integer): Items to skip
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String explore(Map<String, Object> params) {
         return get("/explore", params, "q");
@@ -138,6 +148,9 @@ public class SpeedtestClient {
      *   limit (integer): Page size
      *   offset (integer): Items to skip
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String exploreV2(Map<String, Object> params) {
         return get("/explore-v2", params, "q");
@@ -149,6 +162,7 @@ public class SpeedtestClient {
      *
      * Parameters:
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
      */
     public String global(Map<String, Object> params) {
         return get("/global", params);
@@ -167,6 +181,9 @@ public class SpeedtestClient {
      *   limit (integer): Page size
      *   offset (integer): Items to skip
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String rankings(Map<String, Object> params) {
         return get("/rankings", params);
@@ -183,8 +200,9 @@ public class SpeedtestClient {
      *   id (string, required): Numeric Speedtest result id (the number in a
      *     speedtest.net/result/<id> share link)
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
      */
-    public String resultsId(Map<String, Object> params) {
+    public String resultsById(Map<String, Object> params) {
         return get("/results/{id}", params, "id");
     }
 
@@ -199,6 +217,9 @@ public class SpeedtestClient {
      *   limit (integer): Page size
      *   offset (integer): Items to skip
      *   refresh (boolean): Bypass and repopulate the cache
+     *   undefined (string)
+     *   undefined (string)
+     *   undefined (string)
      */
     public String servers(Map<String, Object> params) {
         return get("/servers", params, "search");
