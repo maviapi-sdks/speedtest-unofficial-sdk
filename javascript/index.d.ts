@@ -18,25 +18,22 @@ export declare class ApiError extends Error {
 
 export interface CitiesParams {
   /**
-   * Connection type: fixed broadband or mobile. One of: fixed, mobile
+   * connection type, "fixed" (broadband) or "mobile". One of: fixed, mobile
    */
   "type"?: string;
   /**
-   * Filter by city name, or country name / ISO code
+   * optional filter by city name (substring, case and accents ignored), or by country
+   * name, ISO-2 code or slug
    */
   "q"?: string;
   /**
-   * Page size
+   * Rows in one page, 1 to 200 (default 50)
    */
   "limit"?: number;
   /**
-   * Items to skip
+   * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
   undefined?: string;
   undefined?: string;
@@ -44,21 +41,18 @@ export interface CitiesParams {
 
 export interface CountriesParams {
   /**
-   * Filter by country name, ISO code or slug
+   * optional filter by country name (substring, case and accents ignored), ISO-2 code or
+   * slug
    */
   "q"?: string;
   /**
-   * Page size
+   * Rows in one page, 1 to 200 (default 50)
    */
   "limit"?: number;
   /**
-   * Items to skip
+   * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
   undefined?: string;
   undefined?: string;
@@ -66,38 +60,31 @@ export interface CountriesParams {
 
 export interface CountriesBySlugParams {
   /**
-   * Country slug from /countries or /rankings
+   * country slug as given by /countries or /rankings, e.g. "germany", "united-states"
    */
   "slug": string;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
 }
 
 export interface ExploreParams {
   /**
-   * Country name, ISO code or slug
+   * country name (exact, else the first country whose name contains it), ISO-2 code or
+   * slug
    */
-  "q": string;
+  "q"?: string;
   /**
-   * Which extra legs to chain: monthly history, test servers, both, or neither. One of:
-   * all, history, servers, none
+   * extra legs to add: "all" (history and servers), "history", "servers" or "none";
+   * history is null and servers empty when left out. One of: all, history, servers, none
    */
   "include"?: string;
   /**
-   * Page size
+   * Rows in one page, 1 to 200 (default 50)
    */
   "limit"?: number;
   /**
-   * Items to skip
+   * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
   undefined?: string;
   undefined?: string;
@@ -105,66 +92,55 @@ export interface ExploreParams {
 
 export interface ExploreV2Params {
   /**
-   * Country, matched exactly: ISO-2 code (GB), ISO-3 code (GBR), name (United Kingdom),
-   * slug or a common alias (UK, USA, UAE). Case and accents are ignored. No exact match
-   * answers 400 with candidates
+   * country matched exactly, case and accents ignored: ISO-2 code (GB), ISO-3 code
+   * (GBR), name (United Kingdom), slug (united-kingdom) or a common alias (UK, USA, UAE,
+   * Holland)
    */
-  "q": string;
+  "q"?: string;
   /**
-   * Which extra legs to chain: monthly history, test servers, both, or neither. One of:
-   * all, history, servers, none
+   * extra legs to add: "all" (history and servers), "history", "servers" or "none";
+   * history is null and servers empty when left out. One of: all, history, servers, none
    */
   "include"?: string;
   /**
-   * Page size
+   * Rows in one page, 1 to 200 (default 50)
    */
   "limit"?: number;
   /**
-   * Items to skip
+   * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
   undefined?: string;
   undefined?: string;
 }
 
 export interface GlobalParams {
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
 }
 
 export interface RankingsParams {
   /**
-   * Connection type: fixed broadband or mobile. One of: fixed, mobile
+   * connection type, "fixed" (broadband) or "mobile". One of: fixed, mobile
    */
   "type"?: string;
   /**
-   * Which speed statistic the ranking is based on. One of: median, mean
+   * statistic the ranking is based on, "median" or "mean". One of: median, mean
    */
   "metric"?: string;
   /**
-   * Filter by country name, ISO code or slug
+   * optional filter by country name (substring, case and accents ignored), ISO-2 code or
+   * slug
    */
   "q"?: string;
   /**
-   * Page size
+   * Rows in one page, 1 to 200 (default 50)
    */
   "limit"?: number;
   /**
-   * Items to skip
+   * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
   undefined?: string;
   undefined?: string;
@@ -172,33 +148,25 @@ export interface RankingsParams {
 
 export interface ResultsByIdParams {
   /**
-   * Numeric Speedtest result id (the number in a speedtest.net/result/<id> share link)
+   * numeric Speedtest result id, the number in a speedtest.net/result/<id> share link
    */
   "id": string;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
 }
 
 export interface ServersParams {
   /**
-   * City, country or sponsor name
+   * city, country or sponsor name, e.g. "berlin", "Vodafone"
    */
-  "search": string;
+  "search"?: string;
   /**
-   * Page size
+   * Rows in one page, 1 to 200 (default 50)
    */
   "limit"?: number;
   /**
-   * Items to skip
+   * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  /**
-   * Bypass and repopulate the cache
-   */
-  "refresh"?: boolean;
   undefined?: string;
   undefined?: string;
   undefined?: string;
@@ -208,141 +176,158 @@ export declare class SpeedtestClient {
   constructor(options?: ClientOptions);
   request(path: string, params?: Record<string, unknown>, required?: string[]): Promise<Record<string, any>>;
   /**
-   * Speedtest Global Index city ranking (median speeds) for fixed broadband or mobile.
-   * Filter with q by city or country.
+   * Speedtest Global Index city ranking (median speeds) for the latest month, ordered by
+   * rank, with download, upload, latency, jitter and rank change per city.
+   *
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   type (string): Connection type: fixed broadband or mobile. One of: fixed, mobile
-   *   q (string): Filter by city name, or country name / ISO code
-   *   limit (integer): Page size
-   *   offset (integer): Items to skip
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
+   *     mobile
+   *   q (string): optional filter by city name (substring, case and accents ignored),
+   *     or by country name, ISO-2 code or slug
+   *   limit (integer): Rows in one page, 1 to 200 (default 50)
+   *   offset (integer): Rows to skip before the page starts (default 0)
    *   undefined (string)
    *   undefined (string)
    *   undefined (string)
    */
   cities(params?: CitiesParams): Promise<Record<string, any>>;
   /**
-   * Every country in the Speedtest Global Index with its fixed and mobile median and
-   * mean speeds and ranks. Use slug with /countries/{slug}.
+   * Every country in the Speedtest Global Index, alphabetically, with its latest fixed
+   * and mobile median and mean rank, download, upload and latency (null where the
+   * country is not ranked for that type). Use slug with /countries/{slug}.
+   *
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   q (string): Filter by country name, ISO code or slug
-   *   limit (integer): Page size
-   *   offset (integer): Items to skip
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   q (string): optional filter by country name (substring, case and accents
+   *     ignored), ISO-2 code or slug
+   *   limit (integer): Rows in one page, 1 to 200 (default 50)
+   *   offset (integer): Rows to skip before the page starts (default 0)
    *   undefined (string)
    *   undefined (string)
    *   undefined (string)
    */
   countries(params?: CountriesParams): Promise<Record<string, any>>;
   /**
-   * One country's Speedtest Global Index report: current fixed and mobile median/mean
-   * speeds, rank and rank change, plus 13 months of monthly history.
+   * One country's Speedtest Global Index report: latest fixed and mobile median and mean
+   * rank, previous rank, rank change, download, upload and latency, plus 13 months of
+   * monthly history (month, rank, speeds, latency, jitter) in date order. A month the
+   * country was not ranked is absent from its history.
+   *
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   slug (string, required): Country slug from /countries or /rankings
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   slug (string, required): country slug as given by /countries or /rankings, e.g.
+   *     "germany", "united-states"
    *   undefined (string)
    */
   countriesBySlug(params: CountriesBySlugParams): Promise<Record<string, any>>;
   /**
-   * Country overview in one call: resolve a country by name or ISO code, then return its
-   * fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test
-   * servers (paginated).
+   * Country overview in one call: the country's latest fixed and mobile median/mean
+   * ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month
+   * history and its Speedtest test servers in that country (up to 100, ordered by city
+   * and id). found is false when no country matches q.
    *
-   * Each successful request uses 10 credits.
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   q (string, required): Country name, ISO code or slug
-   *   include (string): Which extra legs to chain: monthly history, test servers,
-   *     both, or neither. One of: all, history, servers, none
-   *   limit (integer): Page size
-   *   offset (integer): Items to skip
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   q (string): country name (exact, else the first country whose name contains it),
+   *     ISO-2 code or slug
+   *   include (string): extra legs to add: "all" (history and servers), "history",
+   *     "servers" or "none"; history is null and servers empty when left out. One of:
+   *     all, history, servers, none
+   *   limit (integer): Rows in one page, 1 to 200 (default 50)
+   *   offset (integer): Rows to skip before the page starts (default 0)
    *   undefined (string)
    *   undefined (string)
    *   undefined (string)
    */
-  explore(params: ExploreParams): Promise<Record<string, any>>;
+  explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
-   * Country overview in one call with exact country matching: q is matched exactly
-   * against ISO-2 and ISO-3 codes, country names and common aliases (UK, USA, UAE,
-   * Holland), so UK is the United Kingdom, never Ukraine. No exact match answers 400
-   * with candidates. Returns fixed and mobile ranks and speeds, ranked cities, 13-month
-   * history and test servers (paginated).
+   * Country overview in one call with exact country matching: what q resolved to, the
+   * country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
+   * 13-month history and Speedtest test servers in that country (up to 100, ordered by
+   * city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is
+   * answered 400 with candidate countries.
    *
-   * Each successful request uses 10 credits.
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   q (string, required): Country, matched exactly: ISO-2 code (GB), ISO-3 code
-   *     (GBR), name (United Kingdom), slug or a common alias (UK, USA, UAE). Case and
-   *     accents are ignored. No exact match answers 400 with candidates
-   *   include (string): Which extra legs to chain: monthly history, test servers,
-   *     both, or neither. One of: all, history, servers, none
-   *   limit (integer): Page size
-   *   offset (integer): Items to skip
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
+   *     ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
+   *     (UK, USA, UAE, Holland)
+   *   include (string): extra legs to add: "all" (history and servers), "history",
+   *     "servers" or "none"; history is null and servers empty when left out. One of:
+   *     all, history, servers, none
+   *   limit (integer): Rows in one page, 1 to 200 (default 50)
+   *   offset (integer): Rows to skip before the page starts (default 0)
    *   undefined (string)
    *   undefined (string)
    *   undefined (string)
    */
-  exploreV2(params: ExploreV2Params): Promise<Record<string, any>>;
+  exploreV2(params?: ExploreV2Params): Promise<Record<string, any>>;
   /**
-   * Worldwide median and mean fixed-broadband and mobile speeds for the latest month,
-   * with 13 months of history.
+   * Worldwide median and mean fixed-broadband and mobile speeds for the latest Global
+   * Index month (download, upload, latency, jitter), each with 13 months of history in
+   * date order.
+   *
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   refresh (boolean): Bypass and repopulate the cache
    *   undefined (string)
    */
   global(params?: GlobalParams): Promise<Record<string, any>>;
   /**
-   * Speedtest Global Index country ranking for fixed broadband or mobile internet, by
-   * median or mean speed (download, upload, latency, jitter, rank and month-over-month
-   * rank change). Filter by country with q.
+   * Speedtest Global Index country ranking for the latest month, ordered by rank:
+   * download, upload, latency, jitter, rank and month-over-month rank change per
+   * country.
+   *
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   type (string): Connection type: fixed broadband or mobile. One of: fixed, mobile
-   *   metric (string): Which speed statistic the ranking is based on. One of: median,
-   *     mean
-   *   q (string): Filter by country name, ISO code or slug
-   *   limit (integer): Page size
-   *   offset (integer): Items to skip
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
+   *     mobile
+   *   metric (string): statistic the ranking is based on, "median" or "mean". One of:
+   *     median, mean
+   *   q (string): optional filter by country name (substring, case and accents
+   *     ignored), ISO-2 code or slug
+   *   limit (integer): Rows in one page, 1 to 200 (default 50)
+   *   offset (integer): Rows to skip before the page starts (default 0)
    *   undefined (string)
    *   undefined (string)
    *   undefined (string)
    */
   rankings(params?: RankingsParams): Promise<Record<string, any>>;
   /**
-   * One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
-   * download and upload in Mbps, ping and loaded latencies, ISP, test server, connection
-   * type and test time. Unknown ids return found:false.
+   * One shared Speedtest result by id: test time (UTC), download and upload in Mbps,
+   * ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type
+   * and mode, test server and additional servers. An unknown id returns only id and
+   * found:false.
    *
-   * Each successful request uses 10 credits.
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   id (string, required): Numeric Speedtest result id (the number in a
-   *     speedtest.net/result/<id> share link)
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   id (string, required): numeric Speedtest result id, the number in a
+   *     speedtest.net/result/<id> share link
    *   undefined (string)
    */
   resultsById(params: ResultsByIdParams): Promise<Record<string, any>>;
   /**
-   * Search Speedtest test servers by city, country or sponsor (network) name. Returns up
-   * to 100 servers with id, sponsor, location, host and coordinates.
+   * Speedtest test servers whose city, country or sponsor (network) matches the search,
+   * up to 100, ordered by country, city and id: id, city name, sponsor, country, host,
+   * HTTPS support, coordinates and ISP id.
    *
-   * Each successful request uses 10 credits.
+   * Each successful request uses 5 credits.
    *
    * Parameters:
-   *   search (string, required): City, country or sponsor name
-   *   limit (integer): Page size
-   *   offset (integer): Items to skip
-   *   refresh (boolean): Bypass and repopulate the cache
+   *   search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
+   *   limit (integer): Rows in one page, 1 to 200 (default 50)
+   *   offset (integer): Rows to skip before the page starts (default 0)
    *   undefined (string)
    *   undefined (string)
    *   undefined (string)
    */
-  servers(params: ServersParams): Promise<Record<string, any>>;
+  servers(params?: ServersParams): Promise<Record<string, any>>;
 }

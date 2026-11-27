@@ -38,197 +38,212 @@ class SpeedtestClient
     }
 
     /**
-     * Speedtest Global Index city ranking (median speeds) for fixed broadband or mobile.
-     * Filter with q by city or country.
+     * Speedtest Global Index city ranking (median speeds) for the latest month, ordered by
+     * rank, with download, upload, latency, jitter and rank change per city.
+     *
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $type (string): Connection type: fixed broadband or mobile. One of: fixed,
+     *   $type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
      *     mobile
-     *   $q (string): Filter by city name, or country name / ISO code
-     *   $limit (integer): Page size
-     *   $offset (integer): Items to skip
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $q (string): optional filter by city name (substring, case and accents ignored),
+     *     or by country name, ISO-2 code or slug
+     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   $offset (integer): Rows to skip before the page starts (default 0)
      *   $undefined (string)
      *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function cities(?string $type = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function cities(?string $type = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/cities', ['type' => $type, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/cities', ['type' => $type, 'q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
-     * Every country in the Speedtest Global Index with its fixed and mobile median and
-     * mean speeds and ranks. Use slug with /countries/{slug}.
+     * Every country in the Speedtest Global Index, alphabetically, with its latest fixed
+     * and mobile median and mean rank, download, upload and latency (null where the
+     * country is not ranked for that type). Use slug with /countries/{slug}.
+     *
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $q (string): Filter by country name, ISO code or slug
-     *   $limit (integer): Page size
-     *   $offset (integer): Items to skip
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $q (string): optional filter by country name (substring, case and accents
+     *     ignored), ISO-2 code or slug
+     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   $offset (integer): Rows to skip before the page starts (default 0)
      *   $undefined (string)
      *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function countries(?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function countries(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/countries', ['q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/countries', ['q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
-     * One country's Speedtest Global Index report: current fixed and mobile median/mean
-     * speeds, rank and rank change, plus 13 months of monthly history.
+     * One country's Speedtest Global Index report: latest fixed and mobile median and mean
+     * rank, previous rank, rank change, download, upload and latency, plus 13 months of
+     * monthly history (month, rank, speeds, latency, jitter) in date order. A month the
+     * country was not ranked is absent from its history.
+     *
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $slug (string, required): Country slug from /countries or /rankings
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $slug (string, required): country slug as given by /countries or /rankings, e.g.
+     *     "germany", "united-states"
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function countriesBySlug(string $slug, ?bool $refresh = null, ?string $undefined = null): array
+    public function countriesBySlug(string $slug, ?string $undefined = null): array
     {
-        return $this->get('/countries/{slug}', ['slug' => $slug, 'refresh' => $refresh, undefined => $undefined]);
+        return $this->get('/countries/{slug}', ['slug' => $slug, undefined => $undefined]);
     }
 
     /**
-     * Country overview in one call: resolve a country by name or ISO code, then return its
-     * fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test
-     * servers (paginated).
+     * Country overview in one call: the country's latest fixed and mobile median/mean
+     * ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month
+     * history and its Speedtest test servers in that country (up to 100, ordered by city
+     * and id). found is false when no country matches q.
      *
-     * Each successful request uses 10 credits.
-     *
-     * Parameters:
-     *   $q (string, required): Country name, ISO code or slug
-     *   $include (string): Which extra legs to chain: monthly history, test servers,
-     *     both, or neither. One of: all, history, servers, none
-     *   $limit (integer): Page size
-     *   $offset (integer): Items to skip
-     *   $refresh (boolean): Bypass and repopulate the cache
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
-     *
-     * @return array<string, mixed>
-     */
-    public function explore(string $q, ?string $include = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
-    {
-        return $this->get('/explore', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
-    }
-
-    /**
-     * Country overview in one call with exact country matching: q is matched exactly
-     * against ISO-2 and ISO-3 codes, country names and common aliases (UK, USA, UAE,
-     * Holland), so UK is the United Kingdom, never Ukraine. No exact match answers 400
-     * with candidates. Returns fixed and mobile ranks and speeds, ranked cities, 13-month
-     * history and test servers (paginated).
-     *
-     * Each successful request uses 10 credits.
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $q (string, required): Country, matched exactly: ISO-2 code (GB), ISO-3 code
-     *     (GBR), name (United Kingdom), slug or a common alias (UK, USA, UAE). Case and
-     *     accents are ignored. No exact match answers 400 with candidates
-     *   $include (string): Which extra legs to chain: monthly history, test servers,
-     *     both, or neither. One of: all, history, servers, none
-     *   $limit (integer): Page size
-     *   $offset (integer): Items to skip
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $q (string): country name (exact, else the first country whose name contains
+     *     it), ISO-2 code or slug
+     *   $include (string): extra legs to add: "all" (history and servers), "history",
+     *     "servers" or "none"; history is null and servers empty when left out. One of:
+     *     all, history, servers, none
+     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   $offset (integer): Rows to skip before the page starts (default 0)
      *   $undefined (string)
      *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function exploreV2(string $q, ?string $include = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function explore(?string $q = null, ?string $include = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/explore-v2', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
-     * Worldwide median and mean fixed-broadband and mobile speeds for the latest month,
-     * with 13 months of history.
+     * Country overview in one call with exact country matching: what q resolved to, the
+     * country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
+     * 13-month history and Speedtest test servers in that country (up to 100, ordered by
+     * city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is
+     * answered 400 with candidate countries.
+     *
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
+     *     ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
+     *     (UK, USA, UAE, Holland)
+     *   $include (string): extra legs to add: "all" (history and servers), "history",
+     *     "servers" or "none"; history is null and servers empty when left out. One of:
+     *     all, history, servers, none
+     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   $offset (integer): Rows to skip before the page starts (default 0)
+     *   $undefined (string)
+     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function global(?bool $refresh = null, ?string $undefined = null): array
+    public function exploreV2(?string $q = null, ?string $include = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/global', ['refresh' => $refresh, undefined => $undefined]);
+        return $this->get('/explore-v2', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
-     * Speedtest Global Index country ranking for fixed broadband or mobile internet, by
-     * median or mean speed (download, upload, latency, jitter, rank and month-over-month
-     * rank change). Filter by country with q.
+     * Worldwide median and mean fixed-broadband and mobile speeds for the latest Global
+     * Index month (download, upload, latency, jitter), each with 13 months of history in
+     * date order.
+     *
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $type (string): Connection type: fixed broadband or mobile. One of: fixed,
+     *   $undefined (string)
+     *
+     * @return array<string, mixed>
+     */
+    public function global(?string $undefined = null): array
+    {
+        return $this->get('/global', [undefined => $undefined]);
+    }
+
+    /**
+     * Speedtest Global Index country ranking for the latest month, ordered by rank:
+     * download, upload, latency, jitter, rank and month-over-month rank change per
+     * country.
+     *
+     * Each successful request uses 5 credits.
+     *
+     * Parameters:
+     *   $type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
      *     mobile
-     *   $metric (string): Which speed statistic the ranking is based on. One of: median,
-     *     mean
-     *   $q (string): Filter by country name, ISO code or slug
-     *   $limit (integer): Page size
-     *   $offset (integer): Items to skip
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $metric (string): statistic the ranking is based on, "median" or "mean". One of:
+     *     median, mean
+     *   $q (string): optional filter by country name (substring, case and accents
+     *     ignored), ISO-2 code or slug
+     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   $offset (integer): Rows to skip before the page starts (default 0)
      *   $undefined (string)
      *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function rankings(?string $type = null, ?string $metric = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function rankings(?string $type = null, ?string $metric = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/rankings', ['type' => $type, 'metric' => $metric, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/rankings', ['type' => $type, 'metric' => $metric, 'q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**
-     * One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
-     * download and upload in Mbps, ping and loaded latencies, ISP, test server, connection
-     * type and test time. Unknown ids return found:false.
+     * One shared Speedtest result by id: test time (UTC), download and upload in Mbps,
+     * ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type
+     * and mode, test server and additional servers. An unknown id returns only id and
+     * found:false.
      *
-     * Each successful request uses 10 credits.
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $id (string, required): Numeric Speedtest result id (the number in a
-     *     speedtest.net/result/<id> share link)
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $id (string, required): numeric Speedtest result id, the number in a
+     *     speedtest.net/result/<id> share link
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function resultsById(string $id, ?bool $refresh = null, ?string $undefined = null): array
+    public function resultsById(string $id, ?string $undefined = null): array
     {
-        return $this->get('/results/{id}', ['id' => $id, 'refresh' => $refresh, undefined => $undefined]);
+        return $this->get('/results/{id}', ['id' => $id, undefined => $undefined]);
     }
 
     /**
-     * Search Speedtest test servers by city, country or sponsor (network) name. Returns up
-     * to 100 servers with id, sponsor, location, host and coordinates.
+     * Speedtest test servers whose city, country or sponsor (network) matches the search,
+     * up to 100, ordered by country, city and id: id, city name, sponsor, country, host,
+     * HTTPS support, coordinates and ISP id.
      *
-     * Each successful request uses 10 credits.
+     * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $search (string, required): City, country or sponsor name
-     *   $limit (integer): Page size
-     *   $offset (integer): Items to skip
-     *   $refresh (boolean): Bypass and repopulate the cache
+     *   $search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
+     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
+     *   $offset (integer): Rows to skip before the page starts (default 0)
      *   $undefined (string)
      *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function servers(string $search, ?int $limit = null, ?int $offset = null, ?bool $refresh = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function servers(?string $search = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
     {
-        return $this->get('/servers', ['search' => $search, 'limit' => $limit, 'offset' => $offset, 'refresh' => $refresh, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/servers', ['search' => $search, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
     }
 
     /**

@@ -152,15 +152,15 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /cities`](#get-cities) | Speedtest Global Index city ranking (median speeds) for fixed broadband or mobile. | 1 |
-| [`GET /countries`](#get-countries) | Every country in the Speedtest Global Index with its fixed and mobile median and mean speeds and ranks. | 1 |
-| [`GET /countries/{slug}`](#get-countriesslug) | One country's Speedtest Global Index report: current fixed and mobile median/mean speeds, rank and rank change, plus 13 months of monthly history. | 1 |
-| [`GET /explore`](#get-explore) | Country overview in one call: resolve a country by name or ISO code, then return its fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test servers (paginated). | 10 |
-| [`GET /explore-v2`](#get-explore-v2) | Country overview in one call with exact country matching: q is matched exactly against ISO-2 and ISO-3 codes, country names and common aliases (UK, USA, UAE, Holland), so UK is the United Kingdom, never Ukraine. | 10 |
-| [`GET /global`](#get-global) | Worldwide median and mean fixed-broadband and mobile speeds for the latest month, with 13 months of history. | 1 |
-| [`GET /rankings`](#get-rankings) | Speedtest Global Index country ranking for fixed broadband or mobile internet, by median or mean speed (download, upload, latency, jitter, rank and month-over-month rank change). | 1 |
-| [`GET /results/{id}`](#get-resultsid) | One shared Speedtest result by its id (the number in speedtest.net/result/<id>): download and upload in Mbps, ping and loaded latencies, ISP, test server, connection type and test time. | 10 |
-| [`GET /servers`](#get-servers) | Search Speedtest test servers by city, country or sponsor (network) name. | 10 |
+| [`GET /cities`](#get-cities) | Speedtest Global Index city ranking (median speeds) for the latest month, ordered by rank, with download, upload, latency, jitter and rank change per city. | 5 |
+| [`GET /countries`](#get-countries) | Every country in the Speedtest Global Index, alphabetically, with its latest fixed and mobile median and mean rank, download, upload and latency (null where the country is not ranked for that type). | 5 |
+| [`GET /countries/{slug}`](#get-countriesslug) | One country's Speedtest Global Index report: latest fixed and mobile median and mean rank, previous rank, rank change, download, upload and latency, plus 13 months of monthly history (month, rank, speeds, latency, jitter) in date order. | 5 |
+| [`GET /explore`](#get-explore) | Country overview in one call: the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month history and its Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
+| [`GET /explore-v2`](#get-explore-v2) | Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
+| [`GET /global`](#get-global) | Worldwide median and mean fixed-broadband and mobile speeds for the latest Global Index month (download, upload, latency, jitter), each with 13 months of history in date order. | 5 |
+| [`GET /rankings`](#get-rankings) | Speedtest Global Index country ranking for the latest month, ordered by rank: download, upload, latency, jitter, rank and month-over-month rank change per country. | 5 |
+| [`GET /results/{id}`](#get-resultsid) | One shared Speedtest result by id: test time (UTC), download and upload in Mbps, ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type and mode, test server and additional servers. | 5 |
+| [`GET /servers`](#get-servers) | Speedtest test servers whose city, country or sponsor (network) matches the search, up to 100, ordered by country, city and id: id, city name, sponsor, country, host, HTTPS support, coordinates and ISP id. | 5 |
 
 Try each one in the browser on the [Speedtest API page](https://maviapi.com/apis/speedtest?utm_source=github&utm_medium=readme&utm_campaign=sdk-speedtest).
 
@@ -174,7 +174,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 | Status | Code | Meaning |
 |---|---|---|
-| 400 | `bad_request` | A parameter is missing or cannot be used. |
+| 400 | `bad_request` | A parameter is missing or cannot be used (`bad_request`), or, with the `x-maviapi-strict: 1` request header, a query param the operation does not take was sent (`unknown_param`, with the names in `params`). |
 | 401 | `missing_api_key` | No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`). |
 | 402 | `credit_limit_reached` | The plan's credits for this period are used up. |
 | 403 | `account_banned` | The account that owns the key is suspended. |
@@ -184,21 +184,22 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-11-26. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /cities`
 
-Speedtest Global Index city ranking (median speeds) for fixed broadband or mobile. Filter with q by city or country.
+Speedtest Global Index city ranking (median speeds) for the latest month, ordered by rank, with download, upload, latency, jitter and rank change per city.
+
+Each successful request uses 5 credits.
 
 Methods: `cities` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Cities` (Go) · `CitiesAsync` (C#)
 
 Parameters:
 
-- `type` (string, optional): Connection type: fixed broadband or mobile. One of: `fixed`, `mobile`. Example: `fixed`.
-- `q` (string, optional): Filter by city name, or country name / ISO code. Example: `japan`.
-- `limit` (integer, optional): Page size. Example: `10`.
-- `offset` (integer, optional): Items to skip. Example: `0`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `type` (string, optional): connection type, "fixed" (broadband) or "mobile". One of: `fixed`, `mobile`. Example: `fixed`.
+- `q` (string, optional): optional filter by city name (substring, case and accents ignored), or by country name, ISO-2 code or slug.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -211,32 +212,39 @@ Parameters:
   "data": {
     "type": "fixed",
     "metric": "median",
-    "month": "2026-09",
-    "count": 194,
+    "month": "2026-10",
+    "count": 192,
     "cities": [
       {
-        "rank": 37,
-        "rank_change": 4,
-        "city": "Tokyo",
-        "country": "Japan",
-        "country_code": "JP",
-        "country_slug": "japan",
-        "download_mbps": 235.46,
-        "upload_mbps": 139.99,
-        "latency_ms": 7,
+        "rank": 1,
+        "rank_change": 0,
+        "city": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "country_code": "AE",
+        "country_slug": "united-arab-emirates",
+        "download_mbps": 414.86,
+        "upload_mbps": 224.09,
+        "latency_ms": 5,
         "jitter_ms": 2,
-        "month": "2026-09"
+        "month": "2026-10"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 192,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:02.232Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "https://www.speedtest.net/global-index?cities=fixed",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 194,
-    "limit": 50,
-    "offset": 0,
-    "count": 50,
-    "has_more": true,
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
     "next_cursor": null
   },
   "fetched_at": null,
@@ -248,16 +256,17 @@ Parameters:
 
 ### `GET /countries`
 
-Every country in the Speedtest Global Index with its fixed and mobile median and mean speeds and ranks. Use slug with /countries/{slug}.
+Every country in the Speedtest Global Index, alphabetically, with its latest fixed and mobile median and mean rank, download, upload and latency (null where the country is not ranked for that type). Use slug with /countries/{slug}.
+
+Each successful request uses 5 credits.
 
 Methods: `countries` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Countries` (Go) · `CountriesAsync` (C#)
 
 Parameters:
 
-- `q` (string, optional): Filter by country name, ISO code or slug. Example: `japan`.
-- `limit` (integer, optional): Page size. Example: `10`.
-- `offset` (integer, optional): Items to skip. Example: `0`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `q` (string, optional): optional filter by country name (substring, case and accents ignored), ISO-2 code or slug.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -268,51 +277,58 @@ Parameters:
 ```json
 {
   "data": {
-    "count": 1,
+    "count": 151,
     "countries": [
       {
-        "country": "Japan",
-        "country_code": "JP",
-        "slug": "japan",
+        "country": "Afghanistan",
+        "country_code": "AF",
+        "slug": "afghanistan",
         "fixed": {
           "median": {
-            "rank": 24,
-            "download_mbps": 242.89,
-            "upload_mbps": 149.27,
-            "latency_ms": 13
+            "rank": 150,
+            "download_mbps": 5.53,
+            "upload_mbps": 5.25,
+            "latency_ms": 21
           },
           "mean": {
-            "rank": 9,
-            "download_mbps": 419.2,
-            "upload_mbps": 269.63,
-            "latency_ms": 27
+            "rank": 150,
+            "download_mbps": 20.16,
+            "upload_mbps": 20.73,
+            "latency_ms": 38
           }
         },
         "mobile": {
           "median": {
-            "rank": 71,
-            "download_mbps": 67.6,
-            "upload_mbps": 10.18,
-            "latency_ms": 34
+            "rank": 100,
+            "download_mbps": 20.32,
+            "upload_mbps": 8.6,
+            "latency_ms": 24
           },
           "mean": {
-            "rank": 70,
-            "download_mbps": 121.46,
-            "upload_mbps": 15.16,
-            "latency_ms": 45
+            "rank": 100,
+            "download_mbps": 26.82,
+            "upload_mbps": 10.85,
+            "latency_ms": 34
           }
         }
       }
-    ]
+    ],
+    "pagination": {
+      "count": 151,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:02.249Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "https://www.speedtest.net/global-index?list=countries&q=japan",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 1,
-    "limit": 50,
-    "offset": 0,
-    "count": 1,
-    "has_more": false,
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
     "next_cursor": null
   },
   "fetched_at": null,
@@ -324,14 +340,15 @@ Parameters:
 
 ### `GET /countries/{slug}`
 
-One country's Speedtest Global Index report: current fixed and mobile median/mean speeds, rank and rank change, plus 13 months of monthly history.
+One country's Speedtest Global Index report: latest fixed and mobile median and mean rank, previous rank, rank change, download, upload and latency, plus 13 months of monthly history (month, rank, speeds, latency, jitter) in date order. A month the country was not ranked is absent from its history.
+
+Each successful request uses 5 credits.
 
 Methods: `countries_by_slug` (Python, Ruby) · `countriesBySlug` (JavaScript/TypeScript, PHP, Java) · `CountriesBySlug` (Go) · `CountriesBySlugAsync` (C#)
 
 Parameters:
 
-- `slug` (string, required, in the path): Country slug from /countries or /rankings. Example: `germany`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `slug` (string, required, in the path): country slug as given by /countries or /rankings, e.g. "germany", "united-states". Example: `germany`.
 - `undefined` (string, optional)
 
 <details>
@@ -342,23 +359,23 @@ Parameters:
   "data": {
     "country": "Germany",
     "slug": "germany",
-    "month": "2026-09",
+    "month": "2026-10",
     "fixed": {
       "median": {
         "latest": {
-          "rank": 70,
-          "previous_rank": 69,
+          "rank": 71,
+          "previous_rank": 70,
           "rank_change": -1,
-          "download_mbps": 103.26,
-          "upload_mbps": 38.28,
+          "download_mbps": 104.17,
+          "upload_mbps": 38.55,
           "latency_ms": 12
         },
         "history": [
           {
-            "month": "2026-09",
-            "rank": 70,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
+            "month": "2025-10",
+            "rank": 59,
+            "download_mbps": 101.08,
+            "upload_mbps": 37.02,
             "latency_ms": 12,
             "jitter_ms": 3
           }
@@ -366,21 +383,21 @@ Parameters:
       },
       "mean": {
         "latest": {
-          "rank": 70,
-          "previous_rank": 69,
-          "rank_change": -1,
-          "download_mbps": 103.26,
-          "upload_mbps": 38.28,
-          "latency_ms": 12
+          "rank": 66,
+          "previous_rank": 64,
+          "rank_change": -2,
+          "download_mbps": 206.96,
+          "upload_mbps": 69.17,
+          "latency_ms": 21
         },
         "history": [
           {
-            "month": "2026-09",
-            "rank": 70,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12,
-            "jitter_ms": 3
+            "month": "2025-10",
+            "rank": 55,
+            "download_mbps": 197.82,
+            "upload_mbps": 61.31,
+            "latency_ms": 19,
+            "jitter_ms": 19
           }
         ]
       }
@@ -388,48 +405,50 @@ Parameters:
     "mobile": {
       "median": {
         "latest": {
-          "rank": 70,
-          "previous_rank": 69,
-          "rank_change": -1,
-          "download_mbps": 103.26,
-          "upload_mbps": 38.28,
-          "latency_ms": 12
+          "rank": 4,
+          "previous_rank": 4,
+          "rank_change": 0,
+          "download_mbps": 289.4,
+          "upload_mbps": 38.74,
+          "latency_ms": 19
         },
         "history": [
           {
-            "month": "2026-09",
-            "rank": 70,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12,
-            "jitter_ms": 3
+            "month": "2025-10",
+            "rank": 56,
+            "download_mbps": 75.67,
+            "upload_mbps": 14.81,
+            "latency_ms": 23,
+            "jitter_ms": 7
           }
         ]
       },
       "mean": {
         "latest": {
-          "rank": 70,
-          "previous_rank": 69,
-          "rank_change": -1,
-          "download_mbps": 103.26,
-          "upload_mbps": 38.28,
-          "latency_ms": 12
+          "rank": 12,
+          "previous_rank": 7,
+          "rank_change": -5,
+          "download_mbps": 290.79,
+          "upload_mbps": 43.51,
+          "latency_ms": 23
         },
         "history": [
           {
-            "month": "2026-09",
-            "rank": 70,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12,
-            "jitter_ms": 3
+            "month": "2025-10",
+            "rank": 50,
+            "download_mbps": 146.64,
+            "upload_mbps": 22.78,
+            "latency_ms": 28,
+            "jitter_ms": 22
           }
         ]
       }
-    }
+    },
+    "fetched_at": "2026-11-27T10:09:02.396Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "https://www.speedtest.net/global-index/germany",
+  "cached": null,
+  "source": null,
   "fetched_at": null,
   "age": null
 }
@@ -439,19 +458,18 @@ Parameters:
 
 ### `GET /explore`
 
-Country overview in one call: resolve a country by name or ISO code, then return its fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test servers (paginated).
+Country overview in one call: the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month history and its Speedtest test servers in that country (up to 100, ordered by city and id). found is false when no country matches q.
 
-Each successful request uses 10 credits.
+Each successful request uses 5 credits.
 
 Methods: `explore` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Explore` (Go) · `ExploreAsync` (C#)
 
 Parameters:
 
-- `q` (string, required): Country name, ISO code or slug. Example: `germany`.
-- `include` (string, optional): Which extra legs to chain: monthly history, test servers, both, or neither. One of: `all`, `history`, `servers`, `none`. Example: `all`.
-- `limit` (integer, optional): Page size. Example: `10`.
-- `offset` (integer, optional): Items to skip. Example: `0`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `q` (string, optional): country name (exact, else the first country whose name contains it), ISO-2 code or slug. Example: `germany`.
+- `include` (string, optional): extra legs to add: "all" (history and servers), "history", "servers" or "none"; history is null and servers empty when left out. One of: `all`, `history`, `servers`, `none`. Example: `all`.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -465,67 +483,67 @@ Parameters:
     "query": "germany",
     "found": true,
     "country": {
-      "country": "Japan",
-      "country_code": "JP",
-      "slug": "japan",
+      "country": "Germany",
+      "country_code": "DE",
+      "slug": "germany",
       "fixed": {
         "median": {
-          "rank": 24,
-          "download_mbps": 242.89,
-          "upload_mbps": 149.27,
-          "latency_ms": 13
+          "rank": 71,
+          "download_mbps": 104.17,
+          "upload_mbps": 38.55,
+          "latency_ms": 12
         },
         "mean": {
-          "rank": 9,
-          "download_mbps": 419.2,
-          "upload_mbps": 269.63,
-          "latency_ms": 27
+          "rank": 66,
+          "download_mbps": 206.96,
+          "upload_mbps": 69.17,
+          "latency_ms": 21
         }
       },
       "mobile": {
         "median": {
-          "rank": 71,
-          "download_mbps": 67.6,
-          "upload_mbps": 10.18,
-          "latency_ms": 34
+          "rank": 4,
+          "download_mbps": 289.4,
+          "upload_mbps": 38.74,
+          "latency_ms": 19
         },
         "mean": {
-          "rank": 70,
-          "download_mbps": 121.46,
-          "upload_mbps": 15.16,
-          "latency_ms": 45
+          "rank": 12,
+          "download_mbps": 290.79,
+          "upload_mbps": 43.51,
+          "latency_ms": 23
         }
       }
     },
     "cities": {
       "fixed": [
         {
-          "rank": 37,
-          "rank_change": 4,
-          "city": "Tokyo",
-          "country": "Japan",
-          "country_code": "JP",
-          "country_slug": "japan",
-          "download_mbps": 235.46,
-          "upload_mbps": 139.99,
-          "latency_ms": 7,
+          "rank": 95,
+          "rank_change": 1,
+          "city": "Hamburg",
+          "country": "Germany",
+          "country_code": "DE",
+          "country_slug": "germany",
+          "download_mbps": 104.17,
+          "upload_mbps": 40.07,
+          "latency_ms": 9,
           "jitter_ms": 2,
-          "month": "2026-09"
+          "month": "2026-10"
         }
       ],
       "mobile": [
         {
-          "rank": 37,
-          "rank_change": 4,
-          "city": "Tokyo",
-          "country": "Japan",
-          "country_code": "JP",
-          "country_slug": "japan",
-          "download_mbps": 235.46,
-          "upload_mbps": 139.99,
-          "latency_ms": 7,
-          "jitter_ms": 2,
-          "month": "2026-09"
+          "rank": 66,
+          "rank_change": 1,
+          "city": "Berlin",
+          "country": "Germany",
+          "country_code": "DE",
+          "country_slug": "germany",
+          "download_mbps": 147.64,
+          "upload_mbps": 19.45,
+          "latency_ms": 17,
+          "jitter_ms": 7,
+          "month": "2026-10"
         }
       ]
     },
@@ -533,19 +551,19 @@ Parameters:
       "fixed": {
         "median": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
+            "rank": 71,
+            "previous_rank": 70,
             "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
+            "download_mbps": 104.17,
+            "upload_mbps": 38.55,
             "latency_ms": 12
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
+              "month": "2025-10",
+              "rank": 59,
+              "download_mbps": 101.08,
+              "upload_mbps": 37.02,
               "latency_ms": 12,
               "jitter_ms": 3
             }
@@ -553,21 +571,21 @@ Parameters:
         },
         "mean": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
-            "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "rank": 66,
+            "previous_rank": 64,
+            "rank_change": -2,
+            "download_mbps": 206.96,
+            "upload_mbps": 69.17,
+            "latency_ms": 21
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
-              "latency_ms": 12,
-              "jitter_ms": 3
+              "month": "2025-10",
+              "rank": 55,
+              "download_mbps": 197.82,
+              "upload_mbps": 61.31,
+              "latency_ms": 19,
+              "jitter_ms": 19
             }
           ]
         }
@@ -575,41 +593,41 @@ Parameters:
       "mobile": {
         "median": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
-            "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "rank": 4,
+            "previous_rank": 4,
+            "rank_change": 0,
+            "download_mbps": 289.4,
+            "upload_mbps": 38.74,
+            "latency_ms": 19
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
-              "latency_ms": 12,
-              "jitter_ms": 3
+              "month": "2025-10",
+              "rank": 56,
+              "download_mbps": 75.67,
+              "upload_mbps": 14.81,
+              "latency_ms": 23,
+              "jitter_ms": 7
             }
           ]
         },
         "mean": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
-            "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "rank": 12,
+            "previous_rank": 7,
+            "rank_change": -5,
+            "download_mbps": 290.79,
+            "upload_mbps": 43.51,
+            "latency_ms": 23
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
-              "latency_ms": 12,
-              "jitter_ms": 3
+              "month": "2025-10",
+              "rank": 50,
+              "download_mbps": 146.64,
+              "upload_mbps": 22.78,
+              "latency_ms": 28,
+              "jitter_ms": 22
             }
           ]
         }
@@ -617,27 +635,34 @@ Parameters:
     },
     "servers": [
       {
-        "id": "49516",
-        "name": "Berlin",
-        "sponsor": "Internetnord GmbH",
+        "id": "43512",
+        "name": "Aachen",
+        "sponsor": "RelAix Networks GmbH",
         "country": "Germany",
         "country_code": "DE",
-        "host": "speedtest.internetbolaget.nu.prod.hosts.ooklaserver.net:8080",
+        "host": "speedtestnet.relaix.net.prod.hosts.ooklaserver.net:8080",
         "https": true,
-        "lat": 52.5167,
-        "lon": 13.3833,
-        "isp_id": "322522"
+        "lat": 50.7753,
+        "lon": 6.0839,
+        "isp_id": "37072"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 100,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:22.164Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "https://www.speedtest.net/global-index?explore=germany&include=all",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 100,
-    "limit": 50,
-    "offset": 0,
-    "count": 50,
-    "has_more": true,
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
     "next_cursor": null
   },
   "fetched_at": null,
@@ -649,19 +674,18 @@ Parameters:
 
 ### `GET /explore-v2`
 
-Country overview in one call with exact country matching: q is matched exactly against ISO-2 and ISO-3 codes, country names and common aliases (UK, USA, UAE, Holland), so UK is the United Kingdom, never Ukraine. No exact match answers 400 with candidates. Returns fixed and mobile ranks and speeds, ranked cities, 13-month history and test servers (paginated).
+Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries.
 
-Each successful request uses 10 credits.
+Each successful request uses 5 credits.
 
 Methods: `explore_v2` (Python, Ruby) · `exploreV2` (JavaScript/TypeScript, PHP, Java) · `ExploreV2` (Go) · `ExploreV2Async` (C#)
 
 Parameters:
 
-- `q` (string, required): Country, matched exactly: ISO-2 code (GB), ISO-3 code (GBR), name (United Kingdom), slug or a common alias (UK, USA, UAE). Case and accents are ignored. No exact match answers 400 with candidates. Example: `UK`.
-- `include` (string, optional): Which extra legs to chain: monthly history, test servers, both, or neither. One of: `all`, `history`, `servers`, `none`. Example: `all`.
-- `limit` (integer, optional): Page size. Example: `10`.
-- `offset` (integer, optional): Items to skip. Example: `0`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `q` (string, optional): country matched exactly, case and accents ignored: ISO-2 code (GB), ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias (UK, USA, UAE, Holland). Example: `UK`.
+- `include` (string, optional): extra legs to add: "all" (history and servers), "history", "servers" or "none"; history is null and servers empty when left out. One of: `all`, `history`, `servers`, `none`. Example: `all`.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -683,67 +707,67 @@ Parameters:
       "matched_by": "alias"
     },
     "country": {
-      "country": "Japan",
-      "country_code": "JP",
-      "slug": "japan",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "slug": "united-kingdom",
       "fixed": {
         "median": {
-          "rank": 24,
-          "download_mbps": 242.89,
-          "upload_mbps": 149.27,
-          "latency_ms": 13
+          "rank": 39,
+          "download_mbps": 200.84,
+          "upload_mbps": 66.83,
+          "latency_ms": 11
         },
         "mean": {
-          "rank": 9,
-          "download_mbps": 419.2,
-          "upload_mbps": 269.63,
-          "latency_ms": 27
+          "rank": 32,
+          "download_mbps": 308.94,
+          "upload_mbps": 140.65,
+          "latency_ms": 20
         }
       },
       "mobile": {
         "median": {
-          "rank": 71,
-          "download_mbps": 67.6,
-          "upload_mbps": 10.18,
-          "latency_ms": 34
+          "rank": 59,
+          "download_mbps": 81.69,
+          "upload_mbps": 9.46,
+          "latency_ms": 30
         },
         "mean": {
-          "rank": 70,
-          "download_mbps": 121.46,
-          "upload_mbps": 15.16,
-          "latency_ms": 45
+          "rank": 55,
+          "download_mbps": 152.66,
+          "upload_mbps": 17.99,
+          "latency_ms": 35
         }
       }
     },
     "cities": {
       "fixed": [
         {
-          "rank": 37,
+          "rank": 36,
           "rank_change": 4,
-          "city": "Tokyo",
-          "country": "Japan",
-          "country_code": "JP",
-          "country_slug": "japan",
-          "download_mbps": 235.46,
-          "upload_mbps": 139.99,
-          "latency_ms": 7,
+          "city": "Manchester",
+          "country": "United Kingdom",
+          "country_code": "GB",
+          "country_slug": "united-kingdom",
+          "download_mbps": 234.29,
+          "upload_mbps": 95.24,
+          "latency_ms": 10,
           "jitter_ms": 2,
-          "month": "2026-09"
+          "month": "2026-10"
         }
       ],
       "mobile": [
         {
-          "rank": 37,
-          "rank_change": 4,
-          "city": "Tokyo",
-          "country": "Japan",
-          "country_code": "JP",
-          "country_slug": "japan",
-          "download_mbps": 235.46,
-          "upload_mbps": 139.99,
-          "latency_ms": 7,
-          "jitter_ms": 2,
-          "month": "2026-09"
+          "rank": 83,
+          "rank_change": -4,
+          "city": "Manchester",
+          "country": "United Kingdom",
+          "country_code": "GB",
+          "country_slug": "united-kingdom",
+          "download_mbps": 125.37,
+          "upload_mbps": 14.18,
+          "latency_ms": 26,
+          "jitter_ms": 9,
+          "month": "2026-10"
         }
       ]
     },
@@ -751,19 +775,19 @@ Parameters:
       "fixed": {
         "median": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
-            "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "rank": 39,
+            "previous_rank": 40,
+            "rank_change": 1,
+            "download_mbps": 200.84,
+            "upload_mbps": 66.83,
+            "latency_ms": 11
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
+              "month": "2025-10",
+              "rank": 43,
+              "download_mbps": 156.03,
+              "upload_mbps": 47.58,
               "latency_ms": 12,
               "jitter_ms": 3
             }
@@ -771,21 +795,21 @@ Parameters:
         },
         "mean": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
-            "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "rank": 32,
+            "previous_rank": 34,
+            "rank_change": 2,
+            "download_mbps": 308.94,
+            "upload_mbps": 140.65,
+            "latency_ms": 20
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
-              "latency_ms": 12,
-              "jitter_ms": 3
+              "month": "2025-10",
+              "rank": 40,
+              "download_mbps": 257.64,
+              "upload_mbps": 112.97,
+              "latency_ms": 19,
+              "jitter_ms": 18
             }
           ]
         }
@@ -793,41 +817,41 @@ Parameters:
       "mobile": {
         "median": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
+            "rank": 59,
+            "previous_rank": 58,
             "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "download_mbps": 81.69,
+            "upload_mbps": 9.46,
+            "latency_ms": 30
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
-              "latency_ms": 12,
-              "jitter_ms": 3
+              "month": "2025-10",
+              "rank": 57,
+              "download_mbps": 69.63,
+              "upload_mbps": 8.33,
+              "latency_ms": 32,
+              "jitter_ms": 11
             }
           ]
         },
         "mean": {
           "latest": {
-            "rank": 70,
-            "previous_rank": 69,
+            "rank": 55,
+            "previous_rank": 54,
             "rank_change": -1,
-            "download_mbps": 103.26,
-            "upload_mbps": 38.28,
-            "latency_ms": 12
+            "download_mbps": 152.66,
+            "upload_mbps": 17.99,
+            "latency_ms": 35
           },
           "history": [
             {
-              "month": "2026-09",
-              "rank": 70,
-              "download_mbps": 103.26,
-              "upload_mbps": 38.28,
-              "latency_ms": 12,
-              "jitter_ms": 3
+              "month": "2025-10",
+              "rank": 58,
+              "download_mbps": 123.18,
+              "upload_mbps": 15.31,
+              "latency_ms": 37,
+              "jitter_ms": 34
             }
           ]
         }
@@ -835,28 +859,34 @@ Parameters:
     },
     "servers": [
       {
-        "id": "49516",
-        "name": "Berlin",
-        "sponsor": "Internetnord GmbH",
-        "country": "Germany",
-        "country_code": "DE",
-        "host": "speedtest.internetbolaget.nu.prod.hosts.ooklaserver.net:8080",
+        "id": "55637",
+        "name": "Abingdon",
+        "sponsor": "University of Oxford, IT Services",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "host": "speedtest.slough.oxide.ox.ac.uk:8080",
         "https": true,
-        "lat": 52.5167,
-        "lon": 13.3833,
-        "isp_id": "322522"
+        "lat": 51.6708,
+        "lon": -1.288,
+        "isp_id": "2795"
       }
     ],
-    "servers_error": true
+    "pagination": {
+      "count": 100,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:22.540Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "speedtest:combo",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 100,
-    "limit": 50,
-    "offset": 0,
-    "count": 50,
-    "has_more": true,
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
     "next_cursor": null
   },
   "fetched_at": null,
@@ -868,13 +898,14 @@ Parameters:
 
 ### `GET /global`
 
-Worldwide median and mean fixed-broadband and mobile speeds for the latest month, with 13 months of history.
+Worldwide median and mean fixed-broadband and mobile speeds for the latest Global Index month (download, upload, latency, jitter), each with 13 months of history in date order.
+
+Each successful request uses 5 credits.
 
 Methods: `global_` (Python) · `global` (JavaScript/TypeScript, PHP, Ruby, Java) · `Global` (Go) · `GlobalAsync` (C#)
 
 Parameters:
 
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
 - `undefined` (string, optional)
 
 <details>
@@ -883,41 +914,41 @@ Parameters:
 ```json
 {
   "data": {
-    "month": "2026-09",
+    "month": "2026-10",
     "median": {
       "fixed": {
         "latest": {
-          "month": "2026-09",
-          "download_mbps": 134.75,
-          "upload_mbps": 67.99,
+          "month": "2026-10",
+          "download_mbps": 139.85,
+          "upload_mbps": 71.36,
           "latency_ms": 8,
           "jitter_ms": 3
         },
         "history": [
           {
-            "month": "2026-09",
-            "download_mbps": 134.75,
-            "upload_mbps": 67.99,
-            "latency_ms": 8,
+            "month": "2025-10",
+            "download_mbps": 115.01,
+            "upload_mbps": 57.35,
+            "latency_ms": 9,
             "jitter_ms": 3
           }
         ]
       },
       "mobile": {
         "latest": {
-          "month": "2026-09",
-          "download_mbps": 134.75,
-          "upload_mbps": 67.99,
-          "latency_ms": 8,
-          "jitter_ms": 3
+          "month": "2026-10",
+          "download_mbps": 112.85,
+          "upload_mbps": 14.08,
+          "latency_ms": 24,
+          "jitter_ms": 10
         },
         "history": [
           {
-            "month": "2026-09",
-            "download_mbps": 134.75,
-            "upload_mbps": 67.99,
-            "latency_ms": 8,
-            "jitter_ms": 3
+            "month": "2025-10",
+            "download_mbps": 103,
+            "upload_mbps": 13.86,
+            "latency_ms": 24,
+            "jitter_ms": 9
           }
         ]
       }
@@ -925,44 +956,46 @@ Parameters:
     "mean": {
       "fixed": {
         "latest": {
-          "month": "2026-09",
-          "download_mbps": 134.75,
-          "upload_mbps": 67.99,
-          "latency_ms": 8,
-          "jitter_ms": 3
+          "month": "2026-10",
+          "download_mbps": 265.58,
+          "upload_mbps": 170.82,
+          "latency_ms": 17,
+          "jitter_ms": 23
         },
         "history": [
           {
-            "month": "2026-09",
-            "download_mbps": 134.75,
-            "upload_mbps": 67.99,
-            "latency_ms": 8,
-            "jitter_ms": 3
+            "month": "2025-10",
+            "download_mbps": 238.89,
+            "upload_mbps": 150.86,
+            "latency_ms": 16,
+            "jitter_ms": 19
           }
         ]
       },
       "mobile": {
         "latest": {
-          "month": "2026-09",
-          "download_mbps": 134.75,
-          "upload_mbps": 67.99,
-          "latency_ms": 8,
-          "jitter_ms": 3
+          "month": "2026-10",
+          "download_mbps": 201.92,
+          "upload_mbps": 23.75,
+          "latency_ms": 29,
+          "jitter_ms": 27
         },
         "history": [
           {
-            "month": "2026-09",
-            "download_mbps": 134.75,
-            "upload_mbps": 67.99,
-            "latency_ms": 8,
-            "jitter_ms": 3
+            "month": "2025-10",
+            "download_mbps": 183.34,
+            "upload_mbps": 21.86,
+            "latency_ms": 30,
+            "jitter_ms": 27
           }
         ]
       }
-    }
+    },
+    "fetched_at": "2026-11-27T10:09:02.404Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "https://www.speedtest.net/global-index?view=global",
+  "cached": null,
+  "source": null,
   "fetched_at": null,
   "age": null
 }
@@ -972,18 +1005,19 @@ Parameters:
 
 ### `GET /rankings`
 
-Speedtest Global Index country ranking for fixed broadband or mobile internet, by median or mean speed (download, upload, latency, jitter, rank and month-over-month rank change). Filter by country with q.
+Speedtest Global Index country ranking for the latest month, ordered by rank: download, upload, latency, jitter, rank and month-over-month rank change per country.
+
+Each successful request uses 5 credits.
 
 Methods: `rankings` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Rankings` (Go) · `RankingsAsync` (C#)
 
 Parameters:
 
-- `type` (string, optional): Connection type: fixed broadband or mobile. One of: `fixed`, `mobile`. Example: `fixed`.
-- `metric` (string, optional): Which speed statistic the ranking is based on. One of: `median`, `mean`. Example: `median`.
-- `q` (string, optional): Filter by country name, ISO code or slug. Example: `germany`.
-- `limit` (integer, optional): Page size. Example: `10`.
-- `offset` (integer, optional): Items to skip. Example: `0`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `type` (string, optional): connection type, "fixed" (broadband) or "mobile". One of: `fixed`, `mobile`. Example: `fixed`.
+- `metric` (string, optional): statistic the ranking is based on, "median" or "mean". One of: `median`, `mean`. Example: `median`.
+- `q` (string, optional): optional filter by country name (substring, case and accents ignored), ISO-2 code or slug.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -996,7 +1030,7 @@ Parameters:
   "data": {
     "type": "fixed",
     "metric": "median",
-    "month": "2026-09",
+    "month": "2026-10",
     "count": 150,
     "countries": [
       {
@@ -1005,22 +1039,29 @@ Parameters:
         "country": "Singapore",
         "country_code": "SG",
         "slug": "singapore",
-        "download_mbps": 476.02,
-        "upload_mbps": 374.33,
+        "download_mbps": 489.51,
+        "upload_mbps": 389,
         "latency_ms": 4,
         "jitter_ms": 1,
-        "month": "2026-09"
+        "month": "2026-10"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 150,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:02.220Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "https://www.speedtest.net/global-index?type=fixed&metric=median",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 150,
-    "limit": 50,
-    "offset": 0,
-    "count": 50,
-    "has_more": true,
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
     "next_cursor": null
   },
   "fetched_at": null,
@@ -1032,16 +1073,15 @@ Parameters:
 
 ### `GET /results/{id}`
 
-One shared Speedtest result by its id (the number in speedtest.net/result/<id>): download and upload in Mbps, ping and loaded latencies, ISP, test server, connection type and test time. Unknown ids return found:false.
+One shared Speedtest result by id: test time (UTC), download and upload in Mbps, ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type and mode, test server and additional servers. An unknown id returns only id and found:false.
 
-Each successful request uses 10 credits.
+Each successful request uses 5 credits.
 
 Methods: `results_by_id` (Python, Ruby) · `resultsById` (JavaScript/TypeScript, PHP, Java) · `ResultsById` (Go) · `ResultsByIdAsync` (C#)
 
 Parameters:
 
-- `id` (string, required, in the path): Numeric Speedtest result id (the number in a speedtest.net/result/<id> share link). Example: `17000000000`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `id` (string, required, in the path): numeric Speedtest result id, the number in a speedtest.net/result/<id> share link. Example: `17000000000`.
 - `undefined` (string, optional)
 
 <details>
@@ -1062,7 +1102,7 @@ Parameters:
     "download_latency_ms": 3,
     "upload_latency_ms": 3,
     "isp": "Telia",
-    "provider": "Vodafone",
+    "provider": null,
     "connection_type": "wireless",
     "connection_mode": "multi",
     "server": {
@@ -1076,10 +1116,17 @@ Parameters:
         "name": "Vilnius",
         "sponsor": "Cgates"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 3,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:02.887Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "speedtest:result-api",
+  "cached": null,
+  "source": null,
   "fetched_at": null,
   "age": null
 }
@@ -1089,18 +1136,17 @@ Parameters:
 
 ### `GET /servers`
 
-Search Speedtest test servers by city, country or sponsor (network) name. Returns up to 100 servers with id, sponsor, location, host and coordinates.
+Speedtest test servers whose city, country or sponsor (network) matches the search, up to 100, ordered by country, city and id: id, city name, sponsor, country, host, HTTPS support, coordinates and ISP id.
 
-Each successful request uses 10 credits.
+Each successful request uses 5 credits.
 
 Methods: `servers` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Servers` (Go) · `ServersAsync` (C#)
 
 Parameters:
 
-- `search` (string, required): City, country or sponsor name. Example: `berlin`.
-- `limit` (integer, optional): Page size. Example: `10`.
-- `offset` (integer, optional): Items to skip. Example: `0`.
-- `refresh` (boolean, optional): Bypass and repopulate the cache. Example: `false`.
+- `search` (string, optional): city, country or sponsor name, e.g. "berlin", "Vodafone". Example: `berlin`.
+- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
+- `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `undefined` (string, optional)
 - `undefined` (string, optional)
 - `undefined` (string, optional)
@@ -1112,30 +1158,37 @@ Parameters:
 {
   "data": {
     "search": "berlin",
-    "count": 25,
+    "count": 24,
     "servers": [
       {
-        "id": "49516",
-        "name": "Berlin",
-        "sponsor": "Internetnord GmbH",
-        "country": "Germany",
-        "country_code": "DE",
-        "host": "speedtest.internetbolaget.nu.prod.hosts.ooklaserver.net:8080",
+        "id": "71810",
+        "name": "Camaçari",
+        "sponsor": "Cyberlink",
+        "country": "Brazil",
+        "country_code": "BR",
+        "host": "speedtest-cam1.cyberlink.net.br:8080",
         "https": true,
-        "lat": 52.5167,
-        "lon": 13.3833,
-        "isp_id": "322522"
+        "lat": -12.7002,
+        "lon": -38.3253,
+        "isp_id": "185806"
       }
-    ]
+    ],
+    "pagination": {
+      "count": 24,
+      "has_more": false,
+      "next_cursor": null
+    },
+    "fetched_at": "2026-11-27T10:09:02.668Z",
+    "age": 0
   },
-  "cached": false,
-  "source": "speedtest:servers-api",
+  "cached": null,
+  "source": null,
   "pagination": {
-    "total": 25,
-    "limit": 50,
-    "offset": 0,
-    "count": 25,
-    "has_more": false,
+    "total": null,
+    "limit": null,
+    "offset": null,
+    "count": null,
+    "has_more": null,
     "next_cursor": null
   },
   "fetched_at": null,
@@ -1152,7 +1205,7 @@ Parameters:
 - [maviapi MCP server](https://maviapi.com/docs#mcp): the same API as tools for Claude, Cursor and other AI agents.
 - [All maviapi APIs](https://maviapi.com/apis?utm_source=github&utm_medium=readme&utm_campaign=sdk-speedtest). Need a website that is not there? [Ask for it](https://maviapi.com/?utm_source=github&utm_medium=readme&utm_campaign=sdk-speedtest) and get an API for it.
 
-Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Search](https://github.com/maviapi-sdks/google-search-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
+Other unofficial SDKs: [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [FlightList](https://github.com/maviapi-sdks/flightlist-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Search](https://github.com/maviapi-sdks/google-search-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk)
 
 ## License
 

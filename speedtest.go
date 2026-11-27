@@ -65,16 +65,19 @@ func New(apiKey string) *Client {
 	}
 }
 
-// Cities: Speedtest Global Index city ranking (median speeds) for fixed broadband or mobile.
-// Filter with q by city or country.
+// Cities: Speedtest Global Index city ranking (median speeds) for the latest month, ordered by
+// rank, with download, upload, latency, jitter and rank change per city.
+//
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - type (string): Connection type: fixed broadband or mobile. One of: fixed, mobile
-//   - q (string): Filter by city name, or country name / ISO code
-//   - limit (integer): Page size
-//   - offset (integer): Items to skip
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
+//     mobile
+//   - q (string): optional filter by city name (substring, case and accents ignored),
+//     or by country name, ISO-2 code or slug
+//   - limit (integer): Rows in one page, 1 to 200 (default 50)
+//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
 //   - undefined (string)
 //   - undefined (string)
@@ -82,15 +85,18 @@ func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, er
 	return c.get(ctx, "/cities", params)
 }
 
-// Countries: Every country in the Speedtest Global Index with its fixed and mobile median and
-// mean speeds and ranks. Use slug with /countries/{slug}.
+// Countries: Every country in the Speedtest Global Index, alphabetically, with its latest fixed
+// and mobile median and mean rank, download, upload and latency (null where the
+// country is not ranked for that type). Use slug with /countries/{slug}.
+//
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - q (string): Filter by country name, ISO code or slug
-//   - limit (integer): Page size
-//   - offset (integer): Items to skip
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - q (string): optional filter by country name (substring, case and accents
+//     ignored), ISO-2 code or slug
+//   - limit (integer): Rows in one page, 1 to 200 (default 50)
+//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
 //   - undefined (string)
 //   - undefined (string)
@@ -98,88 +104,99 @@ func (c *Client) Countries(ctx context.Context, params Params) (json.RawMessage,
 	return c.get(ctx, "/countries", params)
 }
 
-// CountriesBySlug: One country's Speedtest Global Index report: current fixed and mobile median/mean
-// speeds, rank and rank change, plus 13 months of monthly history.
+// CountriesBySlug: One country's Speedtest Global Index report: latest fixed and mobile median and mean
+// rank, previous rank, rank change, download, upload and latency, plus 13 months of
+// monthly history (month, rank, speeds, latency, jitter) in date order. A month the
+// country was not ranked is absent from its history.
+//
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - slug (string, required): Country slug from /countries or /rankings
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - slug (string, required): country slug as given by /countries or /rankings, e.g.
+//     "germany", "united-states"
 //   - undefined (string)
 func (c *Client) CountriesBySlug(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/countries/{slug}", params, "slug")
 }
 
-// Explore: Country overview in one call: resolve a country by name or ISO code, then return its
-// fixed and mobile ranks and speeds, its ranked cities, 13-month history and its test
-// servers (paginated).
+// Explore: Country overview in one call: the country's latest fixed and mobile median/mean
+// ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month
+// history and its Speedtest test servers in that country (up to 100, ordered by city
+// and id). found is false when no country matches q.
 //
-// Each successful request uses 10 credits.
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - q (string, required): Country name, ISO code or slug
-//   - include (string): Which extra legs to chain: monthly history, test servers,
-//     both, or neither. One of: all, history, servers, none
-//   - limit (integer): Page size
-//   - offset (integer): Items to skip
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - q (string): country name (exact, else the first country whose name contains it),
+//     ISO-2 code or slug
+//   - include (string): extra legs to add: "all" (history and servers), "history",
+//     "servers" or "none"; history is null and servers empty when left out. One of:
+//     all, history, servers, none
+//   - limit (integer): Rows in one page, 1 to 200 (default 50)
+//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
 //   - undefined (string)
 //   - undefined (string)
 func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/explore", params, "q")
+	return c.get(ctx, "/explore", params)
 }
 
-// ExploreV2: Country overview in one call with exact country matching: q is matched exactly
-// against ISO-2 and ISO-3 codes, country names and common aliases (UK, USA, UAE,
-// Holland), so UK is the United Kingdom, never Ukraine. No exact match answers 400
-// with candidates. Returns fixed and mobile ranks and speeds, ranked cities, 13-month
-// history and test servers (paginated).
+// ExploreV2: Country overview in one call with exact country matching: what q resolved to, the
+// country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
+// 13-month history and Speedtest test servers in that country (up to 100, ordered by
+// city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is
+// answered 400 with candidate countries.
 //
-// Each successful request uses 10 credits.
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - q (string, required): Country, matched exactly: ISO-2 code (GB), ISO-3 code
-//     (GBR), name (United Kingdom), slug or a common alias (UK, USA, UAE). Case and
-//     accents are ignored. No exact match answers 400 with candidates
-//   - include (string): Which extra legs to chain: monthly history, test servers,
-//     both, or neither. One of: all, history, servers, none
-//   - limit (integer): Page size
-//   - offset (integer): Items to skip
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
+//     ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
+//     (UK, USA, UAE, Holland)
+//   - include (string): extra legs to add: "all" (history and servers), "history",
+//     "servers" or "none"; history is null and servers empty when left out. One of:
+//     all, history, servers, none
+//   - limit (integer): Rows in one page, 1 to 200 (default 50)
+//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
 //   - undefined (string)
 //   - undefined (string)
 func (c *Client) ExploreV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/explore-v2", params, "q")
+	return c.get(ctx, "/explore-v2", params)
 }
 
-// Global: Worldwide median and mean fixed-broadband and mobile speeds for the latest month,
-// with 13 months of history.
+// Global: Worldwide median and mean fixed-broadband and mobile speeds for the latest Global
+// Index month (download, upload, latency, jitter), each with 13 months of history in
+// date order.
+//
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - refresh (boolean): Bypass and repopulate the cache
 //   - undefined (string)
 func (c *Client) Global(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/global", params)
 }
 
-// Rankings: Speedtest Global Index country ranking for fixed broadband or mobile internet, by
-// median or mean speed (download, upload, latency, jitter, rank and month-over-month
-// rank change). Filter by country with q.
+// Rankings: Speedtest Global Index country ranking for the latest month, ordered by rank:
+// download, upload, latency, jitter, rank and month-over-month rank change per
+// country.
+//
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - type (string): Connection type: fixed broadband or mobile. One of: fixed, mobile
-//   - metric (string): Which speed statistic the ranking is based on. One of: median,
-//     mean
-//   - q (string): Filter by country name, ISO code or slug
-//   - limit (integer): Page size
-//   - offset (integer): Items to skip
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
+//     mobile
+//   - metric (string): statistic the ranking is based on, "median" or "mean". One of:
+//     median, mean
+//   - q (string): optional filter by country name (substring, case and accents
+//     ignored), ISO-2 code or slug
+//   - limit (integer): Rows in one page, 1 to 200 (default 50)
+//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
 //   - undefined (string)
 //   - undefined (string)
@@ -187,38 +204,38 @@ func (c *Client) Rankings(ctx context.Context, params Params) (json.RawMessage, 
 	return c.get(ctx, "/rankings", params)
 }
 
-// ResultsById: One shared Speedtest result by its id (the number in speedtest.net/result/<id>):
-// download and upload in Mbps, ping and loaded latencies, ISP, test server, connection
-// type and test time. Unknown ids return found:false.
+// ResultsById: One shared Speedtest result by id: test time (UTC), download and upload in Mbps,
+// ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type
+// and mode, test server and additional servers. An unknown id returns only id and
+// found:false.
 //
-// Each successful request uses 10 credits.
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - id (string, required): Numeric Speedtest result id (the number in a
-//     speedtest.net/result/<id> share link)
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - id (string, required): numeric Speedtest result id, the number in a
+//     speedtest.net/result/<id> share link
 //   - undefined (string)
 func (c *Client) ResultsById(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/results/{id}", params, "id")
 }
 
-// Servers: Search Speedtest test servers by city, country or sponsor (network) name. Returns up
-// to 100 servers with id, sponsor, location, host and coordinates.
+// Servers: Speedtest test servers whose city, country or sponsor (network) matches the search,
+// up to 100, ordered by country, city and id: id, city name, sponsor, country, host,
+// HTTPS support, coordinates and ISP id.
 //
-// Each successful request uses 10 credits.
+// Each successful request uses 5 credits.
 //
 // Parameters:
 //
-//   - search (string, required): City, country or sponsor name
-//   - limit (integer): Page size
-//   - offset (integer): Items to skip
-//   - refresh (boolean): Bypass and repopulate the cache
+//   - search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
+//   - limit (integer): Rows in one page, 1 to 200 (default 50)
+//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
 //   - undefined (string)
 //   - undefined (string)
 func (c *Client) Servers(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/servers", params, "search")
+	return c.get(ctx, "/servers", params)
 }
 
 func (c *Client) get(ctx context.Context, path string, params Params, required ...string) (json.RawMessage, error) {
