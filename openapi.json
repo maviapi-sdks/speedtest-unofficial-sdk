@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Speedtest by Ookla API",
-    "version": "2026-11-27",
+    "version": "2026-12-01",
     "description": "Internet speed statistics from the Speedtest Global Index: country and city rankings for fixed broadband and mobile (download, upload, latency), monthly history per country, worldwide averages, and Speedtest test-server search.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/speedtest",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -2565,9 +2565,9 @@
         }
       }
     },
-    "/explore-v2": {
+    "/explore-exact": {
       "get": {
-        "operationId": "exploreV2",
+        "operationId": "exploreExact",
         "summary": "Explore V2",
         "description": "Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). \"UK\" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -2599,35 +2599,6 @@
               "default": "all"
             },
             "example": "all"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 200 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 200,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -3718,29 +3689,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -3768,9 +3716,6 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
-          },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"

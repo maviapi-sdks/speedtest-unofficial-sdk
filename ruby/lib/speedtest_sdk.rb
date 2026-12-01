@@ -122,13 +122,9 @@ module SpeedtestSdk
     #   include (string): extra legs to add: "all" (history and servers), "history",
     #     "servers" or "none"; history is null and servers empty when left out. One of:
     #     all, history, servers, none
-    #   limit (integer): Rows in one page, 1 to 200 (default 50)
-    #   offset (integer): Rows to skip before the page starts (default 0)
     #   undefined (string)
-    #   undefined (string)
-    #   undefined (string)
-    def explore_v2(**params)
-      get("/explore-v2", params, %w[])
+    def explore_exact(**params)
+      get("/explore-exact", params, %w[])
     end
 
     # Worldwide median and mean fixed-broadband and mobile speeds for the latest Global

@@ -82,8 +82,8 @@ export class SpeedtestClient {
    *
    * Each successful request uses 5 credits.
    */
-  exploreV2(params = {}) {
-    return this.request("/explore-v2", params, []);
+  exploreExact(params = {}) {
+    return this.request("/explore-exact", params, []);
   }
 
   /**

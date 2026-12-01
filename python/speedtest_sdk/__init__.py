@@ -127,7 +127,7 @@ class SpeedtestClient:
         """
         return self._get("/explore", {"q": q, "include": include, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def explore_v2(self, *, q: Optional[str] = None, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore_exact(self, *, q: Optional[str] = None, include: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Country overview in one call with exact country matching: what q resolved to, the
         country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
@@ -144,13 +144,9 @@ class SpeedtestClient:
           include (string): extra legs to add: "all" (history and servers), "history",
             "servers" or "none"; history is null and servers empty when left out. One of:
             all, history, servers, none
-          limit (integer): Rows in one page, 1 to 200 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/explore-v2", {"q": q, "include": include, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/explore-exact", {"q": q, "include": include, undefined: undefined})
 
     def global_(self, *, undefined: Optional[str] = None) -> Dict[str, Any]:
         """

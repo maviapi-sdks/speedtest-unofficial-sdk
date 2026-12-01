@@ -156,7 +156,7 @@ Console.WriteLine(result);
 | [`GET /countries`](#get-countries) | Every country in the Speedtest Global Index, alphabetically, with its latest fixed and mobile median and mean rank, download, upload and latency (null where the country is not ranked for that type). | 5 |
 | [`GET /countries/{slug}`](#get-countriesslug) | One country's Speedtest Global Index report: latest fixed and mobile median and mean rank, previous rank, rank change, download, upload and latency, plus 13 months of monthly history (month, rank, speeds, latency, jitter) in date order. | 5 |
 | [`GET /explore`](#get-explore) | Country overview in one call: the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month history and its Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
-| [`GET /explore-v2`](#get-explore-v2) | Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
+| [`GET /explore-exact`](#get-explore-exact) | Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
 | [`GET /global`](#get-global) | Worldwide median and mean fixed-broadband and mobile speeds for the latest Global Index month (download, upload, latency, jitter), each with 13 months of history in date order. | 5 |
 | [`GET /rankings`](#get-rankings) | Speedtest Global Index country ranking for the latest month, ordered by rank: download, upload, latency, jitter, rank and month-over-month rank change per country. | 5 |
 | [`GET /results/{id}`](#get-resultsid) | One shared Speedtest result by id: test time (UTC), download and upload in Mbps, ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type and mode, test server and additional servers. | 5 |
@@ -184,7 +184,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /cities`
 
@@ -672,22 +672,18 @@ Parameters:
 
 </details>
 
-### `GET /explore-v2`
+### `GET /explore-exact`
 
 Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries.
 
 Each successful request uses 5 credits.
 
-Methods: `explore_v2` (Python, Ruby) · `exploreV2` (JavaScript/TypeScript, PHP, Java) · `ExploreV2` (Go) · `ExploreV2Async` (C#)
+Methods: `explore_exact` (Python, Ruby) · `exploreExact` (JavaScript/TypeScript, PHP, Java) · `ExploreExact` (Go) · `ExploreExactAsync` (C#)
 
 Parameters:
 
 - `q` (string, optional): country matched exactly, case and accents ignored: ISO-2 code (GB), ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias (UK, USA, UAE, Holland). Example: `UK`.
 - `include` (string, optional): extra legs to add: "all" (history and servers), "history", "servers" or "none"; history is null and servers empty when left out. One of: `all`, `history`, `servers`, `none`. Example: `all`.
-- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -881,14 +877,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }

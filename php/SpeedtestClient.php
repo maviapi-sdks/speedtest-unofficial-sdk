@@ -147,17 +147,13 @@ class SpeedtestClient
      *   $include (string): extra legs to add: "all" (history and servers), "history",
      *     "servers" or "none"; history is null and servers empty when left out. One of:
      *     all, history, servers, none
-     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function exploreV2(?string $q = null, ?string $include = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function exploreExact(?string $q = null, ?string $include = null, ?string $undefined = null): array
     {
-        return $this->get('/explore-v2', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore-exact', ['q' => $q, 'include' => $include, undefined => $undefined]);
     }
 
     /**

@@ -143,7 +143,7 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 	return c.get(ctx, "/explore", params)
 }
 
-// ExploreV2: Country overview in one call with exact country matching: what q resolved to, the
+// ExploreExact: Country overview in one call with exact country matching: what q resolved to, the
 // country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
 // 13-month history and Speedtest test servers in that country (up to 100, ordered by
 // city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is
@@ -159,13 +159,9 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //   - include (string): extra legs to add: "all" (history and servers), "history",
 //     "servers" or "none"; history is null and servers empty when left out. One of:
 //     all, history, servers, none
-//   - limit (integer): Rows in one page, 1 to 200 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) ExploreV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/explore-v2", params)
+func (c *Client) ExploreExact(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/explore-exact", params)
 }
 
 // Global: Worldwide median and mean fixed-broadband and mobile speeds for the latest Global

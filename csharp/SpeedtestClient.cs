@@ -125,13 +125,9 @@ public class SpeedtestClient
     //   include (string): extra legs to add: "all" (history and servers), "history",
     //     "servers" or "none"; history is null and servers empty when left out. One of:
     //     all, history, servers, none
-    //   limit (integer): Rows in one page, 1 to 200 (default 50)
-    //   offset (integer): Rows to skip before the page starts (default 0)
     //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
-    public Task<JsonElement> ExploreV2Async(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
-        GetAsync("/explore-v2", parameters, cancellationToken);
+    public Task<JsonElement> ExploreExactAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
+        GetAsync("/explore-exact", parameters, cancellationToken);
 
     // Worldwide median and mean fixed-broadband and mobile speeds for the latest Global
     // Index month (download, upload, latency, jitter), each with 13 months of history in
