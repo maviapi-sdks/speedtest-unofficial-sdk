@@ -184,9 +184,11 @@ export declare class SpeedtestClient {
    */
   cities(params?: CitiesParams): Promise<Record<string, any>>;
   /**
-   * Every country in the Speedtest Global Index, alphabetically, with its latest fixed
-   * and mobile median and mean rank, download, upload and latency (null where the
-   * country is not ranked for that type). Use slug with /countries/{slug}.
+   * Every country in the Speedtest Global Index with its latest fixed and mobile rank,
+   * download, upload and latency.
+   *
+   * Alphabetical, with median and mean values. Values are null where the country is not
+   * ranked for that type. Use slug with /countries/{slug}.
    *
    * Each successful request uses 5 credits.
    *
@@ -201,10 +203,11 @@ export declare class SpeedtestClient {
    */
   countries(params?: CountriesParams): Promise<Record<string, any>>;
   /**
-   * One country's Speedtest Global Index report: latest fixed and mobile median and mean
-   * rank, previous rank, rank change, download, upload and latency, plus 13 months of
-   * monthly history (month, rank, speeds, latency, jitter) in date order. A month the
-   * country was not ranked is absent from its history.
+   * One country's Speedtest Global Index report: latest fixed and mobile speeds and 13
+   * months of history.
+   *
+   * History is in date order; a month the country was not ranked is absent from it. Also
+   * gives previous rank and rank change.
    *
    * Each successful request uses 5 credits.
    *
@@ -215,10 +218,11 @@ export declare class SpeedtestClient {
    */
   countriesBySlug(params: CountriesBySlugParams): Promise<Record<string, any>>;
   /**
-   * Country overview in one call: the country's latest fixed and mobile median/mean
-   * ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month
-   * history and its Speedtest test servers in that country (up to 100, ordered by city
-   * and id). found is false when no country matches q.
+   * Country overview in one call: latest fixed and mobile ranks and speeds, ranked
+   * cities, history and test servers.
+   *
+   * Servers: up to 100, ordered by city and id. found is false when no country matches
+   * q.
    *
    * Each successful request uses 5 credits.
    *
@@ -236,11 +240,12 @@ export declare class SpeedtestClient {
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
-   * Country overview in one call with exact country matching: what q resolved to, the
-   * country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
-   * 13-month history and Speedtest test servers in that country (up to 100, ordered by
-   * city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is
-   * answered 400 with candidate countries.
+   * Country overview in one call with exact country matching: ranks, speeds, ranked
+   * cities, history and test servers.
+   *
+   * "UK" is the United Kingdom, never Ukraine. A q with no exact match is answered 400
+   * with candidate countries. Servers: up to 100, ordered by city and id. The response
+   * says what q resolved to.
    *
    * Each successful request uses 5 credits.
    *
@@ -287,10 +292,9 @@ export declare class SpeedtestClient {
    */
   rankings(params?: RankingsParams): Promise<Record<string, any>>;
   /**
-   * One shared Speedtest result by id: test time (UTC), download and upload in Mbps,
-   * ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type
-   * and mode, test server and additional servers. An unknown id returns only id and
-   * found:false.
+   * One shared Speedtest result by id, with speeds, latencies, ISP and test server.
+   *
+   * Test time is UTC. An unknown id returns only id and found:false.
    *
    * Each successful request uses 5 credits.
    *
@@ -301,9 +305,9 @@ export declare class SpeedtestClient {
    */
   resultsById(params: ResultsByIdParams): Promise<Record<string, any>>;
   /**
-   * Speedtest test servers whose city, country or sponsor (network) matches the search,
-   * up to 100, ordered by country, city and id: id, city name, sponsor, country, host,
-   * HTTPS support, coordinates and ISP id.
+   * Speedtest test servers whose city, country or sponsor matches the search.
+   *
+   * Up to 100, ordered by country, city and id.
    *
    * Each successful request uses 5 credits.
    *

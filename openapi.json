@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Speedtest by Ookla API",
-    "version": "2026-12-01",
+    "version": "2026-12-02",
     "description": "Internet speed statistics from the Speedtest Global Index: country and city rankings for fixed broadband and mobile (download, upload, latency), monthly history per country, worldwide averages, and Speedtest test-server search.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/speedtest",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -374,7 +374,7 @@
       "get": {
         "operationId": "countries",
         "summary": "Countries",
-        "description": "Every country in the Speedtest Global Index, alphabetically, with its latest fixed and mobile median and mean rank, download, upload and latency (null where the country is not ranked for that type). Use slug with /countries/{slug}.\n\nEach successful request uses 5 credits.",
+        "description": "Every country in the Speedtest Global Index with its latest fixed and mobile rank, download, upload and latency.\n\nAlphabetical, with median and mean values. Values are null where the country is not ranked for that type. Use slug with /countries/{slug}.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -791,7 +791,7 @@
       "get": {
         "operationId": "countriesBySlug",
         "summary": "Country",
-        "description": "One country's Speedtest Global Index report: latest fixed and mobile median and mean rank, previous rank, rank change, download, upload and latency, plus 13 months of monthly history (month, rank, speeds, latency, jitter) in date order. A month the country was not ranked is absent from its history.\n\nEach successful request uses 5 credits.",
+        "description": "One country's Speedtest Global Index report: latest fixed and mobile speeds and 13 months of history.\n\nHistory is in date order; a month the country was not ranked is absent from it. Also gives previous rank and rank change.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1403,7 +1403,7 @@
       "get": {
         "operationId": "explore",
         "summary": "Explore",
-        "description": "Country overview in one call: the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month history and its Speedtest test servers in that country (up to 100, ordered by city and id). found is false when no country matches q.\n\nEach successful request uses 5 credits.",
+        "description": "Country overview in one call: latest fixed and mobile ranks and speeds, ranked cities, history and test servers.\n\nServers: up to 100, ordered by city and id. found is false when no country matches q.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2569,7 +2569,7 @@
       "get": {
         "operationId": "exploreExact",
         "summary": "Explore V2",
-        "description": "Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). \"UK\" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries.\n\nEach successful request uses 5 credits.",
+        "description": "Country overview in one call with exact country matching: ranks, speeds, ranked cities, history and test servers.\n\n\"UK\" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries. Servers: up to 100, ordered by city and id. The response says what q resolved to.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -4619,7 +4619,7 @@
       "get": {
         "operationId": "resultsById",
         "summary": "Result",
-        "description": "One shared Speedtest result by id: test time (UTC), download and upload in Mbps, ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type and mode, test server and additional servers. An unknown id returns only id and found:false.\n\nEach successful request uses 5 credits.",
+        "description": "One shared Speedtest result by id, with speeds, latencies, ISP and test server.\n\nTest time is UTC. An unknown id returns only id and found:false.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -4936,7 +4936,7 @@
       "get": {
         "operationId": "servers",
         "summary": "Servers",
-        "description": "Speedtest test servers whose city, country or sponsor (network) matches the search, up to 100, ordered by country, city and id: id, city name, sponsor, country, host, HTTPS support, coordinates and ISP id.\n\nEach successful request uses 5 credits.",
+        "description": "Speedtest test servers whose city, country or sponsor matches the search.\n\nUp to 100, ordered by country, city and id.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {

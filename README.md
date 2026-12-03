@@ -153,14 +153,14 @@ Console.WriteLine(result);
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
 | [`GET /cities`](#get-cities) | Speedtest Global Index city ranking (median speeds) for the latest month, ordered by rank, with download, upload, latency, jitter and rank change per city. | 5 |
-| [`GET /countries`](#get-countries) | Every country in the Speedtest Global Index, alphabetically, with its latest fixed and mobile median and mean rank, download, upload and latency (null where the country is not ranked for that type). | 5 |
-| [`GET /countries/{slug}`](#get-countriesslug) | One country's Speedtest Global Index report: latest fixed and mobile median and mean rank, previous rank, rank change, download, upload and latency, plus 13 months of monthly history (month, rank, speeds, latency, jitter) in date order. | 5 |
-| [`GET /explore`](#get-explore) | Country overview in one call: the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month history and its Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
-| [`GET /explore-exact`](#get-explore-exact) | Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). | 5 |
+| [`GET /countries`](#get-countries) | Every country in the Speedtest Global Index with its latest fixed and mobile rank, download, upload and latency. | 5 |
+| [`GET /countries/{slug}`](#get-countriesslug) | One country's Speedtest Global Index report: latest fixed and mobile speeds and 13 months of history. | 5 |
+| [`GET /explore`](#get-explore) | Country overview in one call: latest fixed and mobile ranks and speeds, ranked cities, history and test servers. | 5 |
+| [`GET /explore-exact`](#get-explore-exact) | Country overview in one call with exact country matching: ranks, speeds, ranked cities, history and test servers. | 5 |
 | [`GET /global`](#get-global) | Worldwide median and mean fixed-broadband and mobile speeds for the latest Global Index month (download, upload, latency, jitter), each with 13 months of history in date order. | 5 |
 | [`GET /rankings`](#get-rankings) | Speedtest Global Index country ranking for the latest month, ordered by rank: download, upload, latency, jitter, rank and month-over-month rank change per country. | 5 |
-| [`GET /results/{id}`](#get-resultsid) | One shared Speedtest result by id: test time (UTC), download and upload in Mbps, ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type and mode, test server and additional servers. | 5 |
-| [`GET /servers`](#get-servers) | Speedtest test servers whose city, country or sponsor (network) matches the search, up to 100, ordered by country, city and id: id, city name, sponsor, country, host, HTTPS support, coordinates and ISP id. | 5 |
+| [`GET /results/{id}`](#get-resultsid) | One shared Speedtest result by id, with speeds, latencies, ISP and test server. | 5 |
+| [`GET /servers`](#get-servers) | Speedtest test servers whose city, country or sponsor matches the search. | 5 |
 
 Try each one in the browser on the [Speedtest API page](https://maviapi.com/apis/speedtest?utm_source=github&utm_medium=readme&utm_campaign=sdk-speedtest).
 
@@ -184,7 +184,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/speedtest`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /cities`
 
@@ -256,7 +256,9 @@ Parameters:
 
 ### `GET /countries`
 
-Every country in the Speedtest Global Index, alphabetically, with its latest fixed and mobile median and mean rank, download, upload and latency (null where the country is not ranked for that type). Use slug with /countries/{slug}.
+Every country in the Speedtest Global Index with its latest fixed and mobile rank, download, upload and latency.
+
+Alphabetical, with median and mean values. Values are null where the country is not ranked for that type. Use slug with /countries/{slug}.
 
 Each successful request uses 5 credits.
 
@@ -340,7 +342,9 @@ Parameters:
 
 ### `GET /countries/{slug}`
 
-One country's Speedtest Global Index report: latest fixed and mobile median and mean rank, previous rank, rank change, download, upload and latency, plus 13 months of monthly history (month, rank, speeds, latency, jitter) in date order. A month the country was not ranked is absent from its history.
+One country's Speedtest Global Index report: latest fixed and mobile speeds and 13 months of history.
+
+History is in date order; a month the country was not ranked is absent from it. Also gives previous rank and rank change.
 
 Each successful request uses 5 credits.
 
@@ -458,7 +462,9 @@ Parameters:
 
 ### `GET /explore`
 
-Country overview in one call: the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month history and its Speedtest test servers in that country (up to 100, ordered by city and id). found is false when no country matches q.
+Country overview in one call: latest fixed and mobile ranks and speeds, ranked cities, history and test servers.
+
+Servers: up to 100, ordered by city and id. found is false when no country matches q.
 
 Each successful request uses 5 credits.
 
@@ -674,7 +680,9 @@ Parameters:
 
 ### `GET /explore-exact`
 
-Country overview in one call with exact country matching: what q resolved to, the country's latest fixed and mobile median/mean ranks and speeds, its ranked cities, 13-month history and Speedtest test servers in that country (up to 100, ordered by city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries.
+Country overview in one call with exact country matching: ranks, speeds, ranked cities, history and test servers.
+
+"UK" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries. Servers: up to 100, ordered by city and id. The response says what q resolved to.
 
 Each successful request uses 5 credits.
 
@@ -1061,7 +1069,9 @@ Parameters:
 
 ### `GET /results/{id}`
 
-One shared Speedtest result by id: test time (UTC), download and upload in Mbps, ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type and mode, test server and additional servers. An unknown id returns only id and found:false.
+One shared Speedtest result by id, with speeds, latencies, ISP and test server.
+
+Test time is UTC. An unknown id returns only id and found:false.
 
 Each successful request uses 5 credits.
 
@@ -1124,7 +1134,9 @@ Parameters:
 
 ### `GET /servers`
 
-Speedtest test servers whose city, country or sponsor (network) matches the search, up to 100, ordered by country, city and id: id, city name, sponsor, country, host, HTTPS support, coordinates and ISP id.
+Speedtest test servers whose city, country or sponsor matches the search.
+
+Up to 100, ordered by country, city and id.
 
 Each successful request uses 5 credits.
 

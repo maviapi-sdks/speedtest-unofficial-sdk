@@ -85,9 +85,11 @@ func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, er
 	return c.get(ctx, "/cities", params)
 }
 
-// Countries: Every country in the Speedtest Global Index, alphabetically, with its latest fixed
-// and mobile median and mean rank, download, upload and latency (null where the
-// country is not ranked for that type). Use slug with /countries/{slug}.
+// Countries: Every country in the Speedtest Global Index with its latest fixed and mobile rank,
+// download, upload and latency.
+//
+// Alphabetical, with median and mean values. Values are null where the country is not
+// ranked for that type. Use slug with /countries/{slug}.
 //
 // Each successful request uses 5 credits.
 //
@@ -104,10 +106,11 @@ func (c *Client) Countries(ctx context.Context, params Params) (json.RawMessage,
 	return c.get(ctx, "/countries", params)
 }
 
-// CountriesBySlug: One country's Speedtest Global Index report: latest fixed and mobile median and mean
-// rank, previous rank, rank change, download, upload and latency, plus 13 months of
-// monthly history (month, rank, speeds, latency, jitter) in date order. A month the
-// country was not ranked is absent from its history.
+// CountriesBySlug: One country's Speedtest Global Index report: latest fixed and mobile speeds and 13
+// months of history.
+//
+// History is in date order; a month the country was not ranked is absent from it. Also
+// gives previous rank and rank change.
 //
 // Each successful request uses 5 credits.
 //
@@ -120,10 +123,11 @@ func (c *Client) CountriesBySlug(ctx context.Context, params Params) (json.RawMe
 	return c.get(ctx, "/countries/{slug}", params, "slug")
 }
 
-// Explore: Country overview in one call: the country's latest fixed and mobile median/mean
-// ranks and speeds, its ranked cities (fixed and mobile, by rank), its 13-month
-// history and its Speedtest test servers in that country (up to 100, ordered by city
-// and id). found is false when no country matches q.
+// Explore: Country overview in one call: latest fixed and mobile ranks and speeds, ranked
+// cities, history and test servers.
+//
+// Servers: up to 100, ordered by city and id. found is false when no country matches
+// q.
 //
 // Each successful request uses 5 credits.
 //
@@ -143,11 +147,12 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 	return c.get(ctx, "/explore", params)
 }
 
-// ExploreExact: Country overview in one call with exact country matching: what q resolved to, the
-// country's latest fixed and mobile median/mean ranks and speeds, its ranked cities,
-// 13-month history and Speedtest test servers in that country (up to 100, ordered by
-// city and id). "UK" is the United Kingdom, never Ukraine. A q with no exact match is
-// answered 400 with candidate countries.
+// ExploreExact: Country overview in one call with exact country matching: ranks, speeds, ranked
+// cities, history and test servers.
+//
+// "UK" is the United Kingdom, never Ukraine. A q with no exact match is answered 400
+// with candidate countries. Servers: up to 100, ordered by city and id. The response
+// says what q resolved to.
 //
 // Each successful request uses 5 credits.
 //
@@ -200,10 +205,9 @@ func (c *Client) Rankings(ctx context.Context, params Params) (json.RawMessage, 
 	return c.get(ctx, "/rankings", params)
 }
 
-// ResultsById: One shared Speedtest result by id: test time (UTC), download and upload in Mbps,
-// ping and idle/download/upload loaded latencies in ms, ISP, provider, connection type
-// and mode, test server and additional servers. An unknown id returns only id and
-// found:false.
+// ResultsById: One shared Speedtest result by id, with speeds, latencies, ISP and test server.
+//
+// Test time is UTC. An unknown id returns only id and found:false.
 //
 // Each successful request uses 5 credits.
 //
@@ -216,9 +220,9 @@ func (c *Client) ResultsById(ctx context.Context, params Params) (json.RawMessag
 	return c.get(ctx, "/results/{id}", params, "id")
 }
 
-// Servers: Speedtest test servers whose city, country or sponsor (network) matches the search,
-// up to 100, ordered by country, city and id: id, city name, sponsor, country, host,
-// HTTPS support, coordinates and ISP id.
+// Servers: Speedtest test servers whose city, country or sponsor matches the search.
+//
+// Up to 100, ordered by country, city and id.
 //
 // Each successful request uses 5 credits.
 //
