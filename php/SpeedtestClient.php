@@ -50,15 +50,23 @@ class SpeedtestClient
      *     or by country name, ISO-2 code or slug
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function cities(?string $type = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function cities(?string $type = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/cities', ['type' => $type, 'q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/cities', ['type' => $type, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -75,15 +83,23 @@ class SpeedtestClient
      *     ignored), ISO-2 code or slug
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function countries(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function countries(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/countries', ['q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/countries', ['q' => $q, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -98,13 +114,15 @@ class SpeedtestClient
      * Parameters:
      *   $slug (string, required): country slug as given by /countries or /rankings, e.g.
      *     "germany", "united-states"
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function countriesBySlug(string $slug, ?string $undefined = null): array
+    public function countriesBySlug(string $slug, ?int $max_age = null): array
     {
-        return $this->get('/countries/{slug}', ['slug' => $slug, undefined => $undefined]);
+        return $this->get('/countries/{slug}', ['slug' => $slug, 'max_age' => $max_age]);
     }
 
     /**
@@ -124,15 +142,23 @@ class SpeedtestClient
      *     all, history, servers, none
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function explore(?string $q = null, ?string $include = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function explore(?string $q = null, ?string $include = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/explore', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore', ['q' => $q, 'include' => $include, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -152,13 +178,15 @@ class SpeedtestClient
      *   $include (string): extra legs to add: "all" (history and servers), "history",
      *     "servers" or "none"; history is null and servers empty when left out. One of:
      *     all, history, servers, none
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function exploreExact(?string $q = null, ?string $include = null, ?string $undefined = null): array
+    public function exploreExact(?string $q = null, ?string $include = null, ?int $max_age = null): array
     {
-        return $this->get('/explore-exact', ['q' => $q, 'include' => $include, undefined => $undefined]);
+        return $this->get('/explore-exact', ['q' => $q, 'include' => $include, 'max_age' => $max_age]);
     }
 
     /**
@@ -169,13 +197,15 @@ class SpeedtestClient
      * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function global(?string $undefined = null): array
+    public function global(?int $max_age = null): array
     {
-        return $this->get('/global', [undefined => $undefined]);
+        return $this->get('/global', ['max_age' => $max_age]);
     }
 
     /**
@@ -194,15 +224,23 @@ class SpeedtestClient
      *     ignored), ISO-2 code or slug
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function rankings(?string $type = null, ?string $metric = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function rankings(?string $type = null, ?string $metric = null, ?string $q = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/rankings', ['type' => $type, 'metric' => $metric, 'q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/rankings', ['type' => $type, 'metric' => $metric, 'q' => $q, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -215,13 +253,15 @@ class SpeedtestClient
      * Parameters:
      *   $id (string, required): numeric Speedtest result id, the number in a
      *     speedtest.net/result/<id> share link
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function resultsById(string $id, ?string $undefined = null): array
+    public function resultsById(string $id, ?int $max_age = null): array
     {
-        return $this->get('/results/{id}', ['id' => $id, undefined => $undefined]);
+        return $this->get('/results/{id}', ['id' => $id, 'max_age' => $max_age]);
     }
 
     /**
@@ -235,15 +275,23 @@ class SpeedtestClient
      *   $search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function servers(?string $search = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function servers(?string $search = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/servers', ['search' => $search, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/servers', ['search' => $search, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**

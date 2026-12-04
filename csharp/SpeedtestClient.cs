@@ -52,9 +52,17 @@ public class SpeedtestClient
     //     or by country name, ISO-2 code or slug
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> CitiesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/cities", parameters, cancellationToken);
 
@@ -71,9 +79,17 @@ public class SpeedtestClient
     //     ignored), ISO-2 code or slug
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> CountriesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/countries", parameters, cancellationToken);
 
@@ -88,7 +104,9 @@ public class SpeedtestClient
     // Parameters:
     //   slug (string, required): country slug as given by /countries or /rankings, e.g.
     //     "germany", "united-states"
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> CountriesBySlugAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/countries/{slug}", parameters, cancellationToken, "slug");
 
@@ -108,9 +126,17 @@ public class SpeedtestClient
     //     all, history, servers, none
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> ExploreAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore", parameters, cancellationToken);
 
@@ -130,7 +156,9 @@ public class SpeedtestClient
     //   include (string): extra legs to add: "all" (history and servers), "history",
     //     "servers" or "none"; history is null and servers empty when left out. One of:
     //     all, history, servers, none
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> ExploreExactAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore-exact", parameters, cancellationToken);
 
@@ -141,7 +169,9 @@ public class SpeedtestClient
     // Each successful request uses 5 credits.
     //
     // Parameters:
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> GlobalAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/global", parameters, cancellationToken);
 
@@ -160,9 +190,17 @@ public class SpeedtestClient
     //     ignored), ISO-2 code or slug
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> RankingsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/rankings", parameters, cancellationToken);
 
@@ -175,7 +213,9 @@ public class SpeedtestClient
     // Parameters:
     //   id (string, required): numeric Speedtest result id, the number in a
     //     speedtest.net/result/<id> share link
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> ResultsByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/results/{id}", parameters, cancellationToken, "id");
 
@@ -189,9 +229,17 @@ public class SpeedtestClient
     //   search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> ServersAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/servers", parameters, cancellationToken);
 

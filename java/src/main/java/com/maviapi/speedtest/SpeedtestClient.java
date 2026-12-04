@@ -73,9 +73,17 @@ public class SpeedtestClient {
      *     or by country name, ISO-2 code or slug
      *   limit (integer): Rows in one page, 1 to 200 (default 50)
      *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
-     *   undefined (string)
+     *   fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+     *     other params: the next page of the same stored copy of the list, so a walk never
+     *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+     *     for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String cities(Map<String, Object> params) {
         return get("/cities", params);
@@ -95,9 +103,17 @@ public class SpeedtestClient {
      *     ignored), ISO-2 code or slug
      *   limit (integer): Rows in one page, 1 to 200 (default 50)
      *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
-     *   undefined (string)
+     *   fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+     *     other params: the next page of the same stored copy of the list, so a walk never
+     *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+     *     for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String countries(Map<String, Object> params) {
         return get("/countries", params);
@@ -115,7 +131,9 @@ public class SpeedtestClient {
      * Parameters:
      *   slug (string, required): country slug as given by /countries or /rankings, e.g.
      *     "germany", "united-states"
-     *   undefined (string)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String countriesBySlug(Map<String, Object> params) {
         return get("/countries/{slug}", params, "slug");
@@ -138,9 +156,17 @@ public class SpeedtestClient {
      *     all, history, servers, none
      *   limit (integer): Rows in one page, 1 to 200 (default 50)
      *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
-     *   undefined (string)
+     *   fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+     *     other params: the next page of the same stored copy of the list, so a walk never
+     *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+     *     for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String explore(Map<String, Object> params) {
         return get("/explore", params);
@@ -163,7 +189,9 @@ public class SpeedtestClient {
      *   include (string): extra legs to add: "all" (history and servers), "history",
      *     "servers" or "none"; history is null and servers empty when left out. One of:
      *     all, history, servers, none
-     *   undefined (string)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String exploreExact(Map<String, Object> params) {
         return get("/explore-exact", params);
@@ -177,7 +205,9 @@ public class SpeedtestClient {
      * Each successful request uses 5 credits.
      *
      * Parameters:
-     *   undefined (string)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String global(Map<String, Object> params) {
         return get("/global", params);
@@ -199,9 +229,17 @@ public class SpeedtestClient {
      *     ignored), ISO-2 code or slug
      *   limit (integer): Rows in one page, 1 to 200 (default 50)
      *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
-     *   undefined (string)
+     *   fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+     *     other params: the next page of the same stored copy of the list, so a walk never
+     *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+     *     for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String rankings(Map<String, Object> params) {
         return get("/rankings", params);
@@ -217,7 +255,9 @@ public class SpeedtestClient {
      * Parameters:
      *   id (string, required): numeric Speedtest result id, the number in a
      *     speedtest.net/result/<id> share link
-     *   undefined (string)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String resultsById(Map<String, Object> params) {
         return get("/results/{id}", params, "id");
@@ -234,9 +274,17 @@ public class SpeedtestClient {
      *   search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
      *   limit (integer): Rows in one page, 1 to 200 (default 50)
      *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
-     *   undefined (string)
+     *   fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+     *     other params: the next page of the same stored copy of the list, so a walk never
+     *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+     *     for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   max_age (integer): Serve a stored answer only when it was read at most this many
+     *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+     *     other value is 400 invalid_max_age
      */
     public String servers(Map<String, Object> params) {
         return get("/servers", params);

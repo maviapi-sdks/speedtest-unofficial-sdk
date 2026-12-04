@@ -49,7 +49,7 @@ class SpeedtestClient:
         self.base_url = root.rstrip("/") + "/v1/sites/speedtest"
         self.timeout = timeout
 
-    def cities(self, *, type: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def cities(self, *, type: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Speedtest Global Index city ranking (median speeds) for the latest month, ordered by
         rank, with download, upload, latency, jitter and rank change per city.
@@ -63,13 +63,21 @@ class SpeedtestClient:
             or by country name, ISO-2 code or slug
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/cities", {"type": type, "q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/cities", {"type": type, "q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def countries(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def countries(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Every country in the Speedtest Global Index with its latest fixed and mobile rank,
         download, upload and latency.
@@ -84,13 +92,21 @@ class SpeedtestClient:
             ignored), ISO-2 code or slug
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/countries", {"q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/countries", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def countries_by_slug(self, *, slug: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def countries_by_slug(self, *, slug: str, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         One country's Speedtest Global Index report: latest fixed and mobile speeds and 13
         months of history.
@@ -103,11 +119,13 @@ class SpeedtestClient:
         Parameters:
           slug (string, required): country slug as given by /countries or /rankings, e.g.
             "germany", "united-states"
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/countries/{slug}", {"slug": slug, undefined: undefined})
+        return self._get("/countries/{slug}", {"slug": slug, "max_age": max_age})
 
-    def explore(self, *, q: Optional[str] = None, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore(self, *, q: Optional[str] = None, include: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Country overview in one call: latest fixed and mobile ranks and speeds, ranked
         cities, history and test servers.
@@ -125,13 +143,21 @@ class SpeedtestClient:
             all, history, servers, none
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/explore", {"q": q, "include": include, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/explore", {"q": q, "include": include, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def explore_exact(self, *, q: Optional[str] = None, include: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore_exact(self, *, q: Optional[str] = None, include: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Country overview in one call with exact country matching: ranks, speeds, ranked
         cities, history and test servers.
@@ -149,11 +175,13 @@ class SpeedtestClient:
           include (string): extra legs to add: "all" (history and servers), "history",
             "servers" or "none"; history is null and servers empty when left out. One of:
             all, history, servers, none
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/explore-exact", {"q": q, "include": include, undefined: undefined})
+        return self._get("/explore-exact", {"q": q, "include": include, "max_age": max_age})
 
-    def global_(self, *, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def global_(self, *, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Worldwide median and mean fixed-broadband and mobile speeds for the latest Global
         Index month (download, upload, latency, jitter), each with 13 months of history in
@@ -162,11 +190,13 @@ class SpeedtestClient:
         Each successful request uses 5 credits.
 
         Parameters:
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/global", {undefined: undefined})
+        return self._get("/global", {"max_age": max_age})
 
-    def rankings(self, *, type: Optional[str] = None, metric: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def rankings(self, *, type: Optional[str] = None, metric: Optional[str] = None, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Speedtest Global Index country ranking for the latest month, ordered by rank:
         download, upload, latency, jitter, rank and month-over-month rank change per
@@ -183,13 +213,21 @@ class SpeedtestClient:
             ignored), ISO-2 code or slug
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/rankings", {"type": type, "metric": metric, "q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/rankings", {"type": type, "metric": metric, "q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def results_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def results_by_id(self, *, id: str, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         One shared Speedtest result by id, with speeds, latencies, ISP and test server.
 
@@ -200,11 +238,13 @@ class SpeedtestClient:
         Parameters:
           id (string, required): numeric Speedtest result id, the number in a
             speedtest.net/result/<id> share link
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/results/{id}", {"id": id, undefined: undefined})
+        return self._get("/results/{id}", {"id": id, "max_age": max_age})
 
-    def servers(self, *, search: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def servers(self, *, search: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Speedtest test servers whose city, country or sponsor matches the search.
 
@@ -216,11 +256,19 @@ class SpeedtestClient:
           search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/servers", {"search": search, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/servers", {"search": search, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}
