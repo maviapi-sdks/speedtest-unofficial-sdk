@@ -50,8 +50,9 @@ export interface CitiesParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -86,8 +87,9 @@ export interface CountriesParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -99,8 +101,9 @@ export interface CountriesBySlugParams {
   "slug": string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -140,8 +143,9 @@ export interface ExploreParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -160,8 +164,9 @@ export interface ExploreExactParams {
   "include"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -169,8 +174,9 @@ export interface ExploreExactParams {
 export interface GlobalParams {
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -213,8 +219,9 @@ export interface RankingsParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -226,8 +233,9 @@ export interface ResultsByIdParams {
   "id": string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -261,8 +269,9 @@ export interface ServersParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -275,6 +284,10 @@ export declare class SpeedtestClient {
    * rank, with download, upload, latency, jitter and rank change per city.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
@@ -292,8 +305,9 @@ export declare class SpeedtestClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   cities(params?: CitiesParams): Promise<Record<string, any>>;
   /**
@@ -304,6 +318,10 @@ export declare class SpeedtestClient {
    * ranked for that type. Use slug with /countries/{slug}.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): optional filter by country name (substring, case and accents
@@ -319,8 +337,9 @@ export declare class SpeedtestClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   countries(params?: CountriesParams): Promise<Record<string, any>>;
   /**
@@ -332,12 +351,17 @@ export declare class SpeedtestClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   slug (string, required): country slug as given by /countries or /rankings, e.g.
    *     "germany", "united-states"
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   countriesBySlug(params: CountriesBySlugParams): Promise<Record<string, any>>;
   /**
@@ -348,6 +372,10 @@ export declare class SpeedtestClient {
    * q.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): country name (exact, else the first country whose name contains it),
@@ -366,8 +394,9 @@ export declare class SpeedtestClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
@@ -380,6 +409,10 @@ export declare class SpeedtestClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
    *     ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
@@ -388,8 +421,9 @@ export declare class SpeedtestClient {
    *     "servers" or "none"; history is null and servers empty when left out. One of:
    *     all, history, servers, none
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   exploreExact(params?: ExploreExactParams): Promise<Record<string, any>>;
   /**
@@ -399,10 +433,15 @@ export declare class SpeedtestClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   global(params?: GlobalParams): Promise<Record<string, any>>;
   /**
@@ -411,6 +450,10 @@ export declare class SpeedtestClient {
    * country.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
@@ -430,8 +473,9 @@ export declare class SpeedtestClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   rankings(params?: RankingsParams): Promise<Record<string, any>>;
   /**
@@ -441,12 +485,17 @@ export declare class SpeedtestClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   id (string, required): numeric Speedtest result id, the number in a
    *     speedtest.net/result/<id> share link
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   resultsById(params: ResultsByIdParams): Promise<Record<string, any>>;
   /**
@@ -455,6 +504,10 @@ export declare class SpeedtestClient {
    * Up to 100, ordered by country, city and id.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
@@ -469,8 +522,9 @@ export declare class SpeedtestClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   servers(params?: ServersParams): Promise<Record<string, any>>;
 }

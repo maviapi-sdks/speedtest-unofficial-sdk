@@ -70,6 +70,10 @@ func New(apiKey string) *Client {
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
@@ -87,8 +91,9 @@ func New(apiKey string) *Client {
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/cities", params)
 }
@@ -100,6 +105,10 @@ func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, er
 // ranked for that type. Use slug with /countries/{slug}.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -116,8 +125,9 @@ func (c *Client) Cities(ctx context.Context, params Params) (json.RawMessage, er
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Countries(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/countries", params)
 }
@@ -130,13 +140,18 @@ func (c *Client) Countries(ctx context.Context, params Params) (json.RawMessage,
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - slug (string, required): country slug as given by /countries or /rankings, e.g.
 //     "germany", "united-states"
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) CountriesBySlug(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/countries/{slug}", params, "slug")
 }
@@ -148,6 +163,10 @@ func (c *Client) CountriesBySlug(ctx context.Context, params Params) (json.RawMe
 // q.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -167,8 +186,9 @@ func (c *Client) CountriesBySlug(ctx context.Context, params Params) (json.RawMe
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/explore", params)
 }
@@ -182,6 +202,10 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
@@ -191,8 +215,9 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //     "servers" or "none"; history is null and servers empty when left out. One of:
 //     all, history, servers, none
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) ExploreExact(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/explore-exact", params)
 }
@@ -203,11 +228,16 @@ func (c *Client) ExploreExact(ctx context.Context, params Params) (json.RawMessa
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Global(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/global", params)
 }
@@ -217,6 +247,10 @@ func (c *Client) Global(ctx context.Context, params Params) (json.RawMessage, er
 // country.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -237,8 +271,9 @@ func (c *Client) Global(ctx context.Context, params Params) (json.RawMessage, er
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Rankings(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/rankings", params)
 }
@@ -249,13 +284,18 @@ func (c *Client) Rankings(ctx context.Context, params Params) (json.RawMessage, 
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - id (string, required): numeric Speedtest result id, the number in a
 //     speedtest.net/result/<id> share link
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) ResultsById(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/results/{id}", params, "id")
 }
@@ -265,6 +305,10 @@ func (c *Client) ResultsById(ctx context.Context, params Params) (json.RawMessag
 // Up to 100, ordered by country, city and id.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -280,8 +324,9 @@ func (c *Client) ResultsById(ctx context.Context, params Params) (json.RawMessag
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Servers(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/servers", params)
 }

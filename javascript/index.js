@@ -33,6 +33,10 @@ export class SpeedtestClient {
    * rank, with download, upload, latency, jitter and rank change per city.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   cities(params = {}) {
     return this.request("/cities", params, []);
@@ -46,6 +50,10 @@ export class SpeedtestClient {
    * ranked for that type. Use slug with /countries/{slug}.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   countries(params = {}) {
     return this.request("/countries", params, []);
@@ -59,6 +67,10 @@ export class SpeedtestClient {
    * gives previous rank and rank change.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   countriesBySlug(params) {
     return this.request("/countries/{slug}", params, ["slug"]);
@@ -72,6 +84,10 @@ export class SpeedtestClient {
    * q.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   explore(params = {}) {
     return this.request("/explore", params, []);
@@ -86,6 +102,10 @@ export class SpeedtestClient {
    * says what q resolved to.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   exploreExact(params = {}) {
     return this.request("/explore-exact", params, []);
@@ -97,6 +117,10 @@ export class SpeedtestClient {
    * date order.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   global(params = {}) {
     return this.request("/global", params, []);
@@ -108,6 +132,10 @@ export class SpeedtestClient {
    * country.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   rankings(params = {}) {
     return this.request("/rankings", params, []);
@@ -119,6 +147,10 @@ export class SpeedtestClient {
    * Test time is UTC. An unknown id returns only id and found:false.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   resultsById(params) {
     return this.request("/results/{id}", params, ["id"]);
@@ -130,6 +162,10 @@ export class SpeedtestClient {
    * Up to 100, ordered by country, city and id.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   servers(params = {}) {
     return this.request("/servers", params, []);

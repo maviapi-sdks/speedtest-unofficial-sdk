@@ -38,6 +38,10 @@ module SpeedtestSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
     #     mobile
@@ -54,8 +58,9 @@ module SpeedtestSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def cities(**params)
       get("/cities", params, %w[])
     end
@@ -67,6 +72,10 @@ module SpeedtestSdk
     # ranked for that type. Use slug with /countries/{slug}.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   q (string): optional filter by country name (substring, case and accents
@@ -82,8 +91,9 @@ module SpeedtestSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def countries(**params)
       get("/countries", params, %w[])
     end
@@ -96,12 +106,17 @@ module SpeedtestSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   slug (string, required): country slug as given by /countries or /rankings, e.g.
     #     "germany", "united-states"
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def countries_by_slug(**params)
       get("/countries/{slug}", params, %w[slug])
     end
@@ -113,6 +128,10 @@ module SpeedtestSdk
     # q.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   q (string): country name (exact, else the first country whose name contains it),
@@ -131,8 +150,9 @@ module SpeedtestSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def explore(**params)
       get("/explore", params, %w[])
     end
@@ -146,6 +166,10 @@ module SpeedtestSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
     #     ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
@@ -154,8 +178,9 @@ module SpeedtestSdk
     #     "servers" or "none"; history is null and servers empty when left out. One of:
     #     all, history, servers, none
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def explore_exact(**params)
       get("/explore-exact", params, %w[])
     end
@@ -166,10 +191,15 @@ module SpeedtestSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def global(**params)
       get("/global", params, %w[])
     end
@@ -179,6 +209,10 @@ module SpeedtestSdk
     # country.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
@@ -198,8 +232,9 @@ module SpeedtestSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def rankings(**params)
       get("/rankings", params, %w[])
     end
@@ -210,12 +245,17 @@ module SpeedtestSdk
     #
     # Each successful request uses 5 credits.
     #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
+    #
     # Parameters:
     #   id (string, required): numeric Speedtest result id, the number in a
     #     speedtest.net/result/<id> share link
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def results_by_id(**params)
       get("/results/{id}", params, %w[id])
     end
@@ -225,6 +265,10 @@ module SpeedtestSdk
     # Up to 100, ordered by country, city and id.
     #
     # Each successful request uses 5 credits.
+    #
+    # An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    # `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    # `max_age=0` to read the site now.
     #
     # Parameters:
     #   search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
@@ -239,8 +283,9 @@ module SpeedtestSdk
     #     for other params is 400 invalid_cursor; a copy that is gone is 410
     #     cursor_expired (start again without cursor)
     #   max_age (integer): Serve a stored answer only when it was read at most this many
-    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    #     other value is 400 invalid_max_age
+    #     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    #     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    #     refresh=true. Any other value is 400 invalid_max_age
     def servers(**params)
       get("/servers", params, %w[])
     end

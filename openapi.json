@@ -25,8 +25,9 @@
       "get": {
         "operationId": "cities",
         "summary": "Cities",
-        "description": "Speedtest Global Index city ranking (median speeds) for the latest month, ordered by rank, with download, upload, latency, jitter and rank change per city.\n\nEach successful request uses 5 credits.",
+        "description": "Speedtest Global Index city ranking (median speeds) for the latest month, ordered by rank, with download, upload, latency, jitter and rank change per city.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "type",
@@ -374,8 +375,9 @@
       "get": {
         "operationId": "countries",
         "summary": "Countries",
-        "description": "Every country in the Speedtest Global Index with its latest fixed and mobile rank, download, upload and latency.\n\nAlphabetical, with median and mean values. Values are null where the country is not ranked for that type. Use slug with /countries/{slug}.\n\nEach successful request uses 5 credits.",
+        "description": "Every country in the Speedtest Global Index with its latest fixed and mobile rank, download, upload and latency.\n\nAlphabetical, with median and mean values. Values are null where the country is not ranked for that type. Use slug with /countries/{slug}.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -791,8 +793,9 @@
       "get": {
         "operationId": "countriesBySlug",
         "summary": "Country",
-        "description": "One country's Speedtest Global Index report: latest fixed and mobile speeds and 13 months of history.\n\nHistory is in date order; a month the country was not ranked is absent from it. Also gives previous rank and rank change.\n\nEach successful request uses 5 credits.",
+        "description": "One country's Speedtest Global Index report: latest fixed and mobile speeds and 13 months of history.\n\nHistory is in date order; a month the country was not ranked is absent from it. Also gives previous rank and rank change.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "slug",
@@ -1403,8 +1406,9 @@
       "get": {
         "operationId": "explore",
         "summary": "Explore",
-        "description": "Country overview in one call: latest fixed and mobile ranks and speeds, ranked cities, history and test servers.\n\nServers: up to 100, ordered by city and id. found is false when no country matches q.\n\nEach successful request uses 5 credits.",
+        "description": "Country overview in one call: latest fixed and mobile ranks and speeds, ranked cities, history and test servers.\n\nServers: up to 100, ordered by city and id. found is false when no country matches q.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -2569,8 +2573,9 @@
       "get": {
         "operationId": "exploreExact",
         "summary": "Explore V2",
-        "description": "Country overview in one call with exact country matching: ranks, speeds, ranked cities, history and test servers.\n\n\"UK\" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries. Servers: up to 100, ordered by city and id. The response says what q resolved to.\n\nEach successful request uses 5 credits.",
+        "description": "Country overview in one call with exact country matching: ranks, speeds, ranked cities, history and test servers.\n\n\"UK\" is the United Kingdom, never Ukraine. A q with no exact match is answered 400 with candidate countries. Servers: up to 100, ordered by city and id. The response says what q resolved to.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -3730,8 +3735,9 @@
       "get": {
         "operationId": "global",
         "summary": "Global Speeds",
-        "description": "Worldwide median and mean fixed-broadband and mobile speeds for the latest Global Index month (download, upload, latency, jitter), each with 13 months of history in date order.\n\nEach successful request uses 5 credits.",
+        "description": "Worldwide median and mean fixed-broadband and mobile speeds for the latest Global Index month (download, upload, latency, jitter), each with 13 months of history in date order.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -4262,8 +4268,9 @@
       "get": {
         "operationId": "rankings",
         "summary": "Rankings",
-        "description": "Speedtest Global Index country ranking for the latest month, ordered by rank: download, upload, latency, jitter, rank and month-over-month rank change per country.\n\nEach successful request uses 5 credits.",
+        "description": "Speedtest Global Index country ranking for the latest month, ordered by rank: download, upload, latency, jitter, rank and month-over-month rank change per country.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "type",
@@ -4619,8 +4626,9 @@
       "get": {
         "operationId": "resultsById",
         "summary": "Result",
-        "description": "One shared Speedtest result by id, with speeds, latencies, ISP and test server.\n\nTest time is UTC. An unknown id returns only id and found:false.\n\nEach successful request uses 5 credits.",
+        "description": "One shared Speedtest result by id, with speeds, latencies, ISP and test server.\n\nTest time is UTC. An unknown id returns only id and found:false.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "id",
@@ -4936,8 +4944,9 @@
       "get": {
         "operationId": "servers",
         "summary": "Servers",
-        "description": "Speedtest test servers whose city, country or sponsor matches the search.\n\nUp to 100, ordered by country, city and id.\n\nEach successful request uses 5 credits.",
+        "description": "Speedtest test servers whose city, country or sponsor matches the search.\n\nUp to 100, ordered by country, city and id.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "search",
@@ -5272,7 +5281,7 @@
         "name": "max_age",
         "in": "query",
         "required": false,
-        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.",
         "schema": {
           "type": "integer",
           "minimum": 0,

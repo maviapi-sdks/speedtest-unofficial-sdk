@@ -45,6 +45,10 @@ public class SpeedtestClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
     //     mobile
@@ -61,8 +65,9 @@ public class SpeedtestClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> CitiesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/cities", parameters, cancellationToken);
 
@@ -73,6 +78,10 @@ public class SpeedtestClient
     // ranked for that type. Use slug with /countries/{slug}.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   q (string): optional filter by country name (substring, case and accents
@@ -88,8 +97,9 @@ public class SpeedtestClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> CountriesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/countries", parameters, cancellationToken);
 
@@ -101,12 +111,17 @@ public class SpeedtestClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   slug (string, required): country slug as given by /countries or /rankings, e.g.
     //     "germany", "united-states"
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> CountriesBySlugAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/countries/{slug}", parameters, cancellationToken, "slug");
 
@@ -117,6 +132,10 @@ public class SpeedtestClient
     // q.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   q (string): country name (exact, else the first country whose name contains it),
@@ -135,8 +154,9 @@ public class SpeedtestClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> ExploreAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore", parameters, cancellationToken);
 
@@ -149,6 +169,10 @@ public class SpeedtestClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
     //     ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
@@ -157,8 +181,9 @@ public class SpeedtestClient
     //     "servers" or "none"; history is null and servers empty when left out. One of:
     //     all, history, servers, none
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> ExploreExactAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore-exact", parameters, cancellationToken);
 
@@ -168,10 +193,15 @@ public class SpeedtestClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> GlobalAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/global", parameters, cancellationToken);
 
@@ -180,6 +210,10 @@ public class SpeedtestClient
     // country.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
@@ -199,8 +233,9 @@ public class SpeedtestClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> RankingsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/rankings", parameters, cancellationToken);
 
@@ -210,12 +245,17 @@ public class SpeedtestClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   id (string, required): numeric Speedtest result id, the number in a
     //     speedtest.net/result/<id> share link
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> ResultsByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/results/{id}", parameters, cancellationToken, "id");
 
@@ -224,6 +264,10 @@ public class SpeedtestClient
     // Up to 100, ordered by country, city and id.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
@@ -238,8 +282,9 @@ public class SpeedtestClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> ServersAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/servers", parameters, cancellationToken);
 

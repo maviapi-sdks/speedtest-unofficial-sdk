@@ -56,6 +56,10 @@ class SpeedtestClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
             mobile
@@ -72,8 +76,9 @@ class SpeedtestClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/cities", {"type": type, "q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -86,6 +91,10 @@ class SpeedtestClient:
         ranked for that type. Use slug with /countries/{slug}.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           q (string): optional filter by country name (substring, case and accents
@@ -101,8 +110,9 @@ class SpeedtestClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/countries", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -116,12 +126,17 @@ class SpeedtestClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           slug (string, required): country slug as given by /countries or /rankings, e.g.
             "germany", "united-states"
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/countries/{slug}", {"slug": slug, "max_age": max_age})
 
@@ -134,6 +149,10 @@ class SpeedtestClient:
         q.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           q (string): country name (exact, else the first country whose name contains it),
@@ -152,8 +171,9 @@ class SpeedtestClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/explore", {"q": q, "include": include, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -168,6 +188,10 @@ class SpeedtestClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           q (string): country matched exactly, case and accents ignored: ISO-2 code (GB),
             ISO-3 code (GBR), name (United Kingdom), slug (united-kingdom) or a common alias
@@ -176,8 +200,9 @@ class SpeedtestClient:
             "servers" or "none"; history is null and servers empty when left out. One of:
             all, history, servers, none
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/explore-exact", {"q": q, "include": include, "max_age": max_age})
 
@@ -189,10 +214,15 @@ class SpeedtestClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/global", {"max_age": max_age})
 
@@ -203,6 +233,10 @@ class SpeedtestClient:
         country.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           type (string): connection type, "fixed" (broadband) or "mobile". One of: fixed,
@@ -222,8 +256,9 @@ class SpeedtestClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/rankings", {"type": type, "metric": metric, "q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -235,12 +270,17 @@ class SpeedtestClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           id (string, required): numeric Speedtest result id, the number in a
             speedtest.net/result/<id> share link
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/results/{id}", {"id": id, "max_age": max_age})
 
@@ -251,6 +291,10 @@ class SpeedtestClient:
         Up to 100, ordered by country, city and id.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           search (string): city, country or sponsor name, e.g. "berlin", "Vodafone"
@@ -265,8 +309,9 @@ class SpeedtestClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/servers", {"search": search, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
